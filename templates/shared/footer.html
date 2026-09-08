@@ -1,81 +1,303 @@
+<style>
+/* ============================================================
+   FOOTER BRAND LOGO
+   ============================================================ */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 18px;
+}
+
+.footer-brand-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.5px;
+
+    color: var(--color-white);
+    white-space: nowrap;
+}
+
+/* Small GiftAura gift-box logo */
+.footer-logo-icon {
+    width: 40px !important;
+    height: 40px !important;
+
+    min-width: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+
+    object-fit: contain !important;
+    display: inline-block !important;
+
+    margin: 0;
+    padding: 0 !important;
+
+    flex: 0 0 40px !important;
+}
+
+/* Footer tagline */
+.footer-tagline {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 8px;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   FOOTER LOGO — MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .footer-brand-name {
+        font-size: 22px;
+    }
+
+    .footer-logo-icon {
+        width: 30px !important;
+        height: 30px !important;
+
+        min-width: 30px !important;
+        min-height: 30px !important;
+        max-width: 30px !important;
+        max-height: 30px !important;
+
+        flex: 0 0 30px !important;
+    }
+
+    .footer-tagline {
+        font-size: 6.5px;
+        letter-spacing: 0.8px;
+    }
+}
+</style>
+
+
+<!-- ============================================================
+                         FOOTER
+     ============================================================ -->
+
 <footer class="site-footer">
+
     <div class="footer-grid">
-        <!-- Col 1: Brand -->
+
+        <!-- ====================================================
+             COL 1: BRAND
+             ==================================================== -->
+
         <div class="footer-col">
-            <div class="brand">GiftAura<span class="star">✦</span></div>
-            <div class="tagline">MADE WITH LOVE, JUST FOR YOU</div>
+
+            <!-- Brand Logo -->
+            <div class="footer-brand">
+
+                <div class="footer-brand-name">
+                    GiftAura
+                    <img
+                        src="/static/images/logo.png"
+                        alt=""
+                        class="footer-logo-icon"
+                    >
+                </div>
+
+                <div class="footer-tagline">
+                    MADE WITH LOVE, JUST FOR YOU
+                </div>
+
+            </div>
+
+
+            <!-- Brand Description -->
             <p style="font-size:13px; opacity:0.6; max-width:280px; line-height:1.7;">
-                Custom event decorations &amp; personalized gifts — 
+                Custom event decorations &amp; personalized gifts —
                 created around your occasion, your ideas, and your budget.
             </p>
 
+
             <!-- Social Icons -->
             <div class="social-icons">
-                <a href="https://www.instagram.com/giftaura2123?igsh=eWRxZG5tbWgxNHdz" 
-                   target="_blank" 
-                   rel="noopener noreferrer" 
-                   aria-label="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" 
-                         width="20" 
-                         height="20" 
-                         viewBox="0 0 24 24" 
-                         fill="none" 
-                         stroke="currentColor" 
-                         stroke-width="2" 
-                         stroke-linecap="round" 
-                         stroke-linejoin="round">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+
+                <a
+                    href="https://www.instagram.com/giftaura2123?igsh=eWRxZG5tbWgxNHdz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram"
+                >
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                    >
+
+                        <rect
+                            x="2"
+                            y="2"
+                            width="20"
+                            height="20"
+                            rx="5"
+                            ry="5"
+                        />
+
+                        <path
+                            d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                        />
+
+                        <line
+                            x1="17.5"
+                            y1="6.5"
+                            x2="17.51"
+                            y2="6.5"
+                        />
+
                     </svg>
+
                 </a>
+
             </div>
+
         </div>
 
-        <!-- Col 2: Decorations -->
+
+        <!-- ====================================================
+             COL 2: DECORATIONS
+             ==================================================== -->
+
         <div class="footer-col">
+
             <h4>Decorations</h4>
-            <a href="/category/birthday">Birthday</a>
-            <a href="/category/anniversary">Anniversary</a>
-            <a href="/category/romantic">Romantic Surprises</a>
-            <a href="/category/proposal">Proposal</a>
-            <a href="/category/cafe">Cafe Celebrations</a>
-            <a href="/category/custom">Custom Decoration</a>
+
+            <a href="/category/birthday">
+                Birthday
+            </a>
+
+            <a href="/category/anniversary">
+                Anniversary
+            </a>
+
+            <a href="/category/romantic">
+                Romantic Surprises
+            </a>
+
+            <a href="/category/proposal">
+                Proposal
+            </a>
+
+            <a href="/category/cafe">
+                Cafe Celebrations
+            </a>
+
+            <a href="/category/custom">
+                Custom Decoration
+            </a>
+
         </div>
 
-      
 
-            
-                 <!-- Col 2: Quick Links -->
+        <!-- ====================================================
+             COL 3: QUICK LINKS
+             ==================================================== -->
+
         <div class="footer-col">
+
             <h4>Quick Links</h4>
-            <a href="/about">About Us</a>
-        
-            <a href="/contact">Contact</a>
+
+            <a href="/about">
+                About Us
+            </a>
+
+            <a href="/contact">
+                Contact
+            </a>
+
         </div>
 
 
+        <!-- ====================================================
+             COL 4: STAY CONNECTED
+             ==================================================== -->
 
-        <!-- Col 4: Stay Connected -->
         <div class="footer-col">
+
             <h4>Stay Connected</h4>
-           
-            <p style="margin-top:16px; font-size:12px; opacity:0.4; line-height:1.6;">
-                ✦ team.giftaura@gmail.com &nbsp;|&nbsp; ✦ +918169351350
+
+            <p
+                style="
+                    margin-top:16px;
+                    font-size:12px;
+                    opacity:0.4;
+                    line-height:1.6;
+                "
+            >
+                ✦ team.giftaura@gmail.com
+                &nbsp;|&nbsp;
+                ✦ +918169351350
             </p>
-            <p style="margin-top:8px; font-size:11px; opacity:0.3;">
+
+            <p
+                style="
+                    margin-top:8px;
+                    font-size:11px;
+                    opacity:0.3;
+                "
+            >
                 ✦ Navi Mumbai Service
             </p>
+
         </div>
+
     </div>
 
-    <!-- Footer Bottom -->
+
+    <!-- ========================================================
+                         FOOTER BOTTOM
+         ======================================================== -->
+
     <div class="footer-bottom">
-        <span>© 2026 GiftAura. All rights reserved.</span>
+
         <span>
-            <a href="#">Privacy Policy</a>
-            <a href="#">Terms of Service</a>
-            <a href="#">Cookies</a>
+            © 2026 GiftAura. All rights reserved.
         </span>
+
+        <span>
+
+            <a href="#">
+                Privacy Policy
+            </a>
+
+            <a href="#">
+                Terms of Service
+            </a>
+
+            <a href="#">
+                Cookies
+            </a>
+
+        </span>
+
     </div>
+
 </footer>

@@ -2,16 +2,126 @@
     HEADER / NAVBAR (Enhanced)
     ============================================================ -->
 
+<style>
+/* ============================================================
+   NAVBAR LOGO
+   ============================================================ */
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: auto;
+    height: auto;
+}
+
+.logo-wrapper > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    height: auto !important;
+
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.5px;
+
+    color: var(--color-white);
+    white-space: nowrap;
+}
+
+.logo .logo-icon {
+    width: 40px !important;
+    height: 40px !important;
+
+    min-width: 40px !important;
+    min-height: 40px !important;
+    max-width: 40px !important;
+    max-height: 40px !important;
+
+    object-fit: contain !important;
+    display: inline-block !important;
+
+    margin-left: 4px;
+    padding: 0 !important;
+
+    flex: 0 0 40px !important;
+}
+
+.logo-sub {
+    display: block !important;
+    margin-top: 4px;
+
+    font-size: 8px;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+.logo .logo-icon {
+    width: 30px !important;
+    height: 30px !important;
+
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+
+    object-fit: contain !important;
+    display: inline-block !important;
+
+    margin-left: 4px;
+    padding: 0 !important;
+
+    flex: 0 0 30px !important;
+}
+    .logo-sub {
+        font-size: 6.5px;
+        letter-spacing: 0.8px;
+    }
+}
+</style>
+
 <header class="site-header" id="header">
 
     <!-- LOGO -->
-    <div class="logo-wrapper">
-        <div>
-            <span class="logo">GiftAura<span class="star">✦</span></span>
-            <span class="logo-sub">MADE WITH LOVE, JUST FOR YOU</span>
-        </div>
-    </div>
+<!-- LOGO -->
+<!-- LOGO -->
+<div class="logo-wrapper">
+    <div>
+        <span class="logo">
+            GiftAura
+            <img 
+                src="/static/images/logo.png" 
+                alt="" 
+                class="logo-icon"
+            >
+        </span>
 
+        <span class="logo-sub">
+            MADE WITH LOVE, JUST FOR YOU
+        </span>
+    </div>
+</div>
     <!-- NAV LINKS -->
     <nav class="nav-links" id="navLinks">
         <a href="/" class="nav-link">Home</a>
@@ -21,11 +131,13 @@
 
     <!-- HEADER ACTIONS -->
     <div class="header-actions">
-       
         <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
-            <span></span><span></span><span></span>
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
     </div>
+
 </header>
 
 <!-- ===== NAVBAR SCRIPT ===== -->

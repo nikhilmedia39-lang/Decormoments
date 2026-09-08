@@ -87,33 +87,105 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Logo */
-        .logo-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .logo {
-            font-family: var(--font-serif);
-            font-size: 26px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            color: var(--color-white);
-        }
-        .logo .star {
-            color: var(--color-primary-gold);
-            font-size: 22px;
-            margin-left: 2px;
-        }
-        .logo-sub {
-            font-size: 8px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.5);
-            display: block;
-            margin-top: -4px;
-            font-weight: 300;
-        }
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: auto;
+    height: auto;
+}
+
+.logo-wrapper > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* GiftAura text + icon */
+.logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    height: auto !important;
+
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.5px;
+
+    color: var(--color-white);
+    white-space: nowrap;
+}
+
+/* SMALL GIFT ICON */
+.logo .logo-icon {
+    width: 26px !important;
+    height: 26px !important;
+
+    min-width: 26px !important;
+    min-height: 26px !important;
+    max-width: 26px !important;
+    max-height: 26px !important;
+
+    object-fit: contain !important;
+    display: inline-block !important;
+
+    margin-left: 4px;
+    padding: 0 !important;
+
+    flex: 0 0 26px !important;
+}
+
+/* Tagline */
+.logo-sub {
+    display: block !important;
+
+    margin-top: 4px;
+    padding: 0;
+
+    font-size: 8px;
+    line-height: 1;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    color: rgba(255, 255, 255, 0.55);
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .logo .logo-icon {
+        width: 22px !important;
+        height: 22px !important;
+        min-width: 22px !important;
+        min-height: 22px !important;
+        max-width: 22px !important;
+        max-height: 22px !important;
+
+        flex-basis: 22px !important;
+    }
+
+    .logo-sub {
+        font-size: 6.5px;
+        letter-spacing: 0.8px;
+    }
+}
 
         /* Nav Links (center) */
         .nav-links {
