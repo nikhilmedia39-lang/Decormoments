@@ -1,8 +1,9 @@
 <!-- ============================================================
-    HEADER / NAVBAR (Enhanced)
-    ============================================================ -->
+     HEADER / NAVBAR
+     ============================================================ -->
 
 <style>
+
 /* ============================================================
    NAVBAR LOGO
    ============================================================ */
@@ -11,187 +12,221 @@
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    width: auto;
-    height: auto;
 }
 
-.logo-wrapper > div {
+.logo-link {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    text-decoration: none;
+    line-height: 0;
 }
 
-.logo {
-    display: inline-flex !important;
-    align-items: center !important;
-    width: auto !important;
-    height: auto !important;
-
-    font-family: var(--font-serif);
-    font-size: 26px;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.5px;
-
-    color: var(--color-white);
-    white-space: nowrap;
-}
-
-.logo .logo-icon {
-    width: 40px !important;
-    height: 40px !important;
-
-    min-width: 40px !important;
-    min-height: 40px !important;
-    max-width: 40px !important;
-    max-height: 40px !important;
-
-    object-fit: contain !important;
-    display: inline-block !important;
-
-    margin-left: 4px;
-    padding: 0 !important;
-
-    flex: 0 0 40px !important;
-}
-
-.logo-sub {
+.site-logo {
     display: block !important;
-    margin-top: 4px;
-
-    font-size: 8px;
-    line-height: 1;
-    font-weight: 300;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-
-    color: rgba(255, 255, 255, 0.55);
-    white-space: nowrap;
+    width: 180px !important;
+    height: auto !important;
+    max-width: 180px !important;
+    object-fit: contain !important;
 }
 
 
-/* Mobile */
+/* ============================================================
+   HEADER
+   ============================================================ */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    /* Remove extra bottom space from navbar */
+
+
+}
+
+
+/* ============================================================
+   NAV LINKS
+   ============================================================ */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-link {
+    text-decoration: none;
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 992px) {
+
+    .site-logo {
+        width: 160px !important;
+        max-width: 160px !important;
+    }
+}
+
+
 @media (max-width: 600px) {
 
-    .logo {
-        font-size: 22px;
+    .site-logo {
+        width: 145px !important;
+        max-width: 145px !important;
     }
 
-.logo .logo-icon {
-    width: 30px !important;
-    height: 30px !important;
-
-    min-width: 30px !important;
-    min-height: 30px !important;
-    max-width: 30px !important;
-    max-height: 30px !important;
-
-    object-fit: contain !important;
-    display: inline-block !important;
-
-    margin-left: 4px;
-    padding: 0 !important;
-
-    flex: 0 0 30px !important;
-}
-    .logo-sub {
-        font-size: 6.5px;
-        letter-spacing: 0.8px;
+    .site-header {
+        gap: 10px;
     }
 }
+
 </style>
+
 
 <header class="site-header" id="header">
 
-    <!-- LOGO -->
-<!-- LOGO -->
-<!-- LOGO -->
-<div class="logo-wrapper">
-    <div>
-        <span class="logo">
-            GiftAura
-            <img 
-                src="/static/images/logo.png" 
-                alt="" 
-                class="logo-icon"
-            >
-        </span>
+    <!-- ========================================================
+         LOGO
+         ======================================================== -->
 
-        <span class="logo-sub">
-            MADE WITH LOVE, JUST FOR YOU
-        </span>
+    <div class="logo-wrapper">
+
+        <a href="/" class="logo-link">
+
+            <img
+                src="/static/images/logo2.png"
+                alt="GiftAura"
+                class="site-logo"
+            >
+
+        </a>
+
     </div>
-</div>
-    <!-- NAV LINKS -->
+
+
+    <!-- ========================================================
+         NAV LINKS
+         ======================================================== -->
+
     <nav class="nav-links" id="navLinks">
-        <a href="/" class="nav-link">Home</a>
-        <a href="/about" class="nav-link">About Us</a>
-        <a href="/contact" class="nav-link">Contact</a>
+
+        <a href="/" class="nav-link">
+            Home
+        </a>
+
+        <a href="/about" class="nav-link">
+            About Us
+        </a>
+
+        <a href="/contact" class="nav-link">
+            Contact
+        </a>
+
     </nav>
 
-    <!-- HEADER ACTIONS -->
+
+    <!-- ========================================================
+         HEADER ACTIONS
+         ======================================================== -->
+
     <div class="header-actions">
-        <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+
+        <div
+            class="hamburger"
+            id="hamburger"
+            onclick="toggleMobileNav()"
+        >
             <span></span>
             <span></span>
             <span></span>
         </div>
+
     </div>
 
 </header>
 
-<!-- ===== NAVBAR SCRIPT ===== -->
+
+<!-- ============================================================
+     NAVBAR SCRIPT
+     ============================================================ -->
+
 <script>
-    // ============================================
-    // 1. HIGHLIGHT ACTIVE PAGE
-    // ============================================
-    document.addEventListener('DOMContentLoaded', function() {
-        const currentPath = window.location.pathname;
-        const navLinks = document.querySelectorAll('.nav-link');
 
-        navLinks.forEach(link => {
-            // Remove any existing active class
-            link.classList.remove('active');
+document.addEventListener('DOMContentLoaded', function() {
 
-            // Check if the link's href matches the current path
-            const linkPath = link.getAttribute('href');
-            
-            // Handle exact match or root path
-            if (linkPath === currentPath || 
-                (currentPath === '/' && linkPath === '/')) {
-                link.classList.add('active');
-            }
-            
-            // Handle /about vs /about/ (trailing slash)
-            if (currentPath === linkPath + '/' || linkPath === currentPath + '/') {
-                link.classList.add('active');
-            }
-        });
+    const currentPath = window.location.pathname;
+    const navLinks = document.querySelectorAll('.nav-link');
 
-       
+    navLinks.forEach(link => {
+
+        link.classList.remove('active');
+
+        const linkPath = link.getAttribute('href');
+
+        if (
+            linkPath === currentPath ||
+            (currentPath === '/' && linkPath === '/')
+        ) {
+            link.classList.add('active');
+        }
+
+        if (
+            currentPath === linkPath + '/' ||
+            linkPath === currentPath + '/'
+        ) {
+            link.classList.add('active');
+        }
+
     });
 
-    // ============================================
-    // 3. MOBILE NAV TOGGLE
-    // ============================================
-    function toggleMobileNav() {
+});
+
+
+/* ============================================================
+   MOBILE NAV TOGGLE
+   ============================================================ */
+
+function toggleMobileNav() {
+
+    const nav = document.getElementById('navLinks');
+    const hamburger = document.getElementById('hamburger');
+
+    nav.classList.toggle('mobile-open');
+    hamburger.classList.toggle('open');
+
+}
+
+
+/* ============================================================
+   CLOSE MOBILE MENU
+   ============================================================ */
+
+document.querySelectorAll('.nav-link').forEach(link => {
+
+    link.addEventListener('click', function() {
+
         const nav = document.getElementById('navLinks');
         const hamburger = document.getElementById('hamburger');
-        
-        nav.classList.toggle('mobile-open');
-        hamburger.classList.toggle('open');
-    }
 
-    // Close menu when a link is clicked (for mobile)
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function() {
-            const nav = document.getElementById('navLinks');
-            const hamburger = document.getElementById('hamburger');
-            
-            if (window.innerWidth <= 992) {
-                nav.classList.remove('mobile-open');
-                hamburger.classList.remove('open');
-            }
-        });
+        if (window.innerWidth <= 992) {
+
+            nav.classList.remove('mobile-open');
+            hamburger.classList.remove('open');
+
+        }
+
     });
+
+});
+
 </script>
