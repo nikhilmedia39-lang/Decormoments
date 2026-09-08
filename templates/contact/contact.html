@@ -17,7 +17,7 @@
                 <p class="contact-intro">
                     We'd love to hear from you. Whether you have a question, feedback, or a custom request – reach out.
                 </p>
-                <div class="contact-details">
+             
                     <div class="detail-item">
                         <span class="icon">✉</span>
                         <div>
@@ -29,8 +29,10 @@
                         <span class="icon">📞</span>
                         <div>
                             <strong>Phone</strong>
-                            <a href="tel:+918169351350 ">+91 8169351350 </a>
-                        </div>
+                                <div>
+                                    <a href="tel:+918169351350">+91 8169351350</a>
+                                    <a href="tel:+918104704802">+91 8104704802</a>
+                                </div>
                     </div>
                     <div class="detail-item">
                         <span class="icon">📍</span>
@@ -108,38 +110,135 @@
         line-height: 1.6;
         margin-bottom: 30px;
     }
+    /* ============================================================
+   CONTACT DETAILS
+   ============================================================ */
+
+.contact-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 30px;
+    row-gap: 24px;
+}
+
+/* Individual detail */
+.detail-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+/* Email takes full width */
+.email-item {
+    grid-column: 1 / -1;
+}
+
+/* Icon */
+.detail-item .icon {
+    font-size: 22px;
+    width: 34px;
+    min-width: 34px;
+    text-align: center;
+    color: var(--color-primary-gold);
+    line-height: 1.4;
+}
+
+/* Labels */
+.detail-item strong {
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Contact values */
+.detail-item a,
+.detail-item span {
+    display: block;
+
+    color: var(--color-text-primary);
+    text-decoration: none;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Phone numbers */
+.phone-item a {
+    margin-bottom: 2px;
+}
+
+.phone-item a:last-child {
+    margin-bottom: 0;
+}
+
+/* Hover */
+.detail-item a:hover {
+    color: var(--color-primary-gold);
+}
+
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+
+@media (max-width: 768px) {
+
     .contact-details {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 20px;
+        row-gap: 22px;
     }
+
+    .email-item {
+        grid-column: 1 / -1;
+    }
+
     .detail-item {
-        display: flex;
-        gap: 14px;
-        align-items: center;
+        gap: 10px;
     }
+
     .detail-item .icon {
-        font-size: 24px;
-        width: 40px;
-        text-align: center;
-        color: var(--color-primary-gold);
+        width: 30px;
+        min-width: 30px;
+        font-size: 20px;
     }
-    .detail-item strong {
-        display: block;
-        font-size: 13px;
-        color: var(--color-text-secondary);
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
+
     .detail-item a,
     .detail-item span {
-        color: var(--color-text-primary);
-        text-decoration: none;
-        font-size: 15px;
+        font-size: 14px;
     }
-    .detail-item a:hover {
-        color: var(--color-primary-gold);
+}
+
+
+/* ============================================================
+   VERY SMALL MOBILE
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .contact-details {
+        column-gap: 12px;
     }
+
+    .detail-item {
+        gap: 7px;
+    }
+
+    .detail-item .icon {
+        width: 26px;
+        min-width: 26px;
+        font-size: 18px;
+    }
+
+    .detail-item a,
+    .detail-item span {
+        font-size: 13px;
+    }
+}
     .contact-form-wrap {
         background: var(--color-white);
         padding: 40px 35px;
