@@ -328,8 +328,8 @@ pip --version
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/nikhilsarojbwr-stack/GiftAura.git
-cd gap
+git clone https://github.com/nikhilsarojbwr-stack/New_GiftAura
+cd New_GiftAura
 ```
 
 ### Step 2: Create Virtual Environment
