@@ -9,7 +9,7 @@ from pathlib import Path
 # FastAPI App
 # =====================================================
 
-app = FastAPI(title="GiftAura+")
+app = FastAPI(title="DecorMoments+")
 
 # =====================================================
 # Static Files

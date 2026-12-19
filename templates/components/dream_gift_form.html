@@ -683,8 +683,7 @@
             submitBtn.disabled = true;
             submitBtn.innerHTML = "Submitting…";
             messageEl.textContent = "Please wait while we submit your request…";
-            messageEl.style.color = "";
-            messageEl.style.fontWeight = "normal";
+            messageEl.dataset.state = "";
 
             try {
                 // Basic validation (already required by HTML, but double‑check)
@@ -730,8 +729,7 @@
                 // For now, show success message.
                 messageEl.textContent =
                     "✓ Thank you! Your request has been received. Our team will contact you within 30 minutes.";
-                messageEl.style.color = "#24734e";
-                messageEl.style.fontWeight = "500";
+                messageEl.dataset.state = "success";
 
                 // Reset form (except message)
                 form.reset();
@@ -740,8 +738,7 @@
             } catch (error) {
                 console.error("Dream Gift Error:", error);
                 messageEl.textContent = error.message || "Something went wrong. Please try again.";
-                messageEl.style.color = "#b42318";
-                messageEl.style.fontWeight = "500";
+                messageEl.dataset.state = "error";
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = "✨ Submit Your Dream Gift";

@@ -1,8 +1,8 @@
 Your polished README is below.
 
-# 🎁 GiftAura+ – Premium Customized Gifts E-Commerce Platform
+# 🎁 DecorMoments+ – Premium Customized Gifts E-Commerce Platform
 
-**GiftAura+** is a modern, fully responsive e-commerce web application for discovering and ordering handcrafted, personalized gifts for every occasion. Built with **FastAPI**, **Jinja2**, and modern frontend technologies, the project demonstrates enterprise-grade component-based architecture, responsive design, and elegant user experience.
+**DecorMoments+** is a modern, fully responsive e-commerce web application for discovering and ordering handcrafted, personalized gifts for every occasion. Built with **FastAPI**, **Jinja2**, and modern frontend technologies, the project demonstrates enterprise-grade component-based architecture, responsive design, and elegant user experience.
 
 **Last Updated:** 2026-09-01  
 **Version:** 1.0.0+  
@@ -12,7 +12,7 @@ Your polished README is below.
 
 ## 📊 Project Overview
 
-GiftAura+ is an end-to-end gift e-commerce platform that bridges the gap between gift seekers and custom gift creators. The application serves multiple user flows:
+DecorMoments+ is an end-to-end gift e-commerce platform that bridges the gap between gift seekers and custom gift creators. The application serves multiple user flows:
 
 1. **Browse & Discover** – Users explore curated gift categories and occasions
 2. **Search & Filter** – Dynamic product discovery through search functionality
@@ -76,7 +76,7 @@ gap/
 ├── Dockerfile                       # Docker configuration
 ├── .gitignore                       # Git ignore rules
 ├── .dockerignore                    # Docker ignore rules
-├── push_giftaura.bat                # Deployment batch script
+├── push_DecorMoments.bat                # Deployment batch script
 ├── README.md                        # This file
 ├── PROJECT_STRUCTURE.md             # Auto-generated structure
 │
@@ -160,7 +160,7 @@ gap/
 
 ## 🔌 API Endpoints & Routing
 
-GiftAura+ provides the following HTTP endpoints (FastAPI routes):
+DecorMoments+ provides the following HTTP endpoints (FastAPI routes):
 
 ### Page Routes (GET)
 | Endpoint | Template | Purpose |
@@ -351,13 +351,13 @@ pip --version
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/nikhilsarojbwr-stack/GiftAura.git
+git clone https://github.com/nikhilsarojbwr-stack/DecorMoments.git
 ```
 
 Move into the project directory:
 
 ```bash
-cd GiftAura
+cd DecorMoments
 ```
 
 ---
@@ -410,13 +410,13 @@ Visit:
 http://127.0.0.1:8000
 ```
 
-The GiftAura homepage should now be running locally.
+The DecorMoments homepage should now be running locally.
 
 ---
 
 # 🧩 How It Works
 
-GiftAura follows a modular component architecture.
+DecorMoments follows a modular component architecture.
 
 * **FastAPI** handles routing and serves the application.
 * **Jinja2** renders reusable HTML components.
@@ -577,13 +577,13 @@ If you have any questions or suggestions, feel free to open an issue or submit a
 
 ---
 
-## 🌟 GiftAura
+## 🌟 DecorMoments
 
 > **Every Gift Becomes A Beautiful Memory.**
 
-# 🎁 GiftAura – Premium Customized Gifts
+# 🎁 DecorMoments – Premium Customized Gifts
 
-**GiftAura** is a modern, fully responsive e‑commerce website that offers **handcrafted, personalized gifts** for every occasion. The platform allows users to browse best‑selling products, shop by category or occasion, and submit a custom gift request – all within a beautifully designed interface.
+**DecorMoments** is a modern, fully responsive e‑commerce website that offers **handcrafted, personalized gifts** for every occasion. The platform allows users to browse best‑selling products, shop by category or occasion, and submit a custom gift request – all within a beautifully designed interface.
 
 ---
 
@@ -672,7 +672,7 @@ gap/
 ### 1. Clone the repository
 
 ```bash
-git clone(https://github.com/nikhilsarojbwr-stack/GiftAura)
+git clone(https://github.com/nikhilsarojbwr-stack/DecorMoments)
 cd gap
 ```
 
@@ -697,7 +697,7 @@ uvicorn main:app --reload
 
 ### 5. Open your browser
 
-Visit [http://localhost:8000](http://localhost:8000) – you should see the GiftAura homepage.
+Visit [http://localhost:8000](http://localhost:8000) – you should see the DecorMoments homepage.
 
 ---
 
@@ -765,4 +765,4 @@ This project is licensed under the MIT License – see the [LICENSE](LICENSE) fi
 
 ---
 
-**GiftAura** – *Every Gift Becomes A Beautiful Memory* ✦
+**DecorMoments** – *Every Gift Becomes A Beautiful Memory* ✦

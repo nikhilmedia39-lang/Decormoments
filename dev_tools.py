@@ -101,7 +101,7 @@ def build_tree(folder: Path, prefix: str = ""):
 def generate_markdown(tree: str):
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    content = f"""# GiftAura+ Project Structure
+    content = f"""# DecorMoments+ Project Structure
 
 Automatically Generated
 

@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}GiftAura — Every Gift Becomes A Beautiful Memory{% endblock %}</title>
+    <title>{% block title %}DecorMoments — Every Gift Becomes A Beautiful Memory{% endblock %}</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,18 +14,11 @@
     <!-- Main Styles -->
     <link rel="stylesheet" href="/static/css/about.css">
     <link rel="stylesheet" href="/static/css/style.css" />
+    <link rel="stylesheet" href="/static/css/site-effects.css" />
     {% block extra_head %}{% endblock %}
-    <!-- or use a relative path: /static/css/style.css -->
-
-<head>
-    <!-- ... existing meta tags ... -->
-
-    <!-- ===== FORCE NO CACHE ===== -->
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-
-    <!-- ===== RELOAD PAGE WHEN RESTORED FROM BFCACHE ===== -->
     <script>
         window.addEventListener('pageshow', function(event) {
             if (event.persisted) {
@@ -33,12 +26,8 @@
             }
         });
     </script>
-
-    <!-- ... rest of head ... -->
 </head>
-
-</head>
-<body
+<body{% if request.url.path == '/' %} class="home-page"{% elif request.url.path.startswith('/category/') %} class="category-detail-page"{% elif request.url.path == '/about' %} class="about-route"{% elif request.url.path == '/contact' %} class="contact-route"{% elif request.url.path == '/shop' %} class="shop-route"{% endif %}
     style="
         --img-home-hero-banner: url('/static/images/home-hero-banner2.webp');
         --img-hero-event-scene: url('/static/images/hero-event-scene2.webp');
@@ -72,19 +61,15 @@
     <!-- ===== FOOTER ===== -->
     {% include 'shared/footer.html' %}
 
+    <div class="scroll-progress" aria-hidden="true">
+        <span data-scroll-progress></span>
+    </div>
+    <button class="back-to-top" type="button" data-back-to-top aria-label="Back to top">
+        <span aria-hidden="true">↑</span>
+    </button>
+
     <!-- ===== SCRIPTS ===== -->
-    <script>
-        // Mobile nav toggle (can be moved to a separate JS file)
-        function toggleMobileNav() {
-            const nav = document.getElementById('navLinks');
-            nav.classList.toggle('mobile-open');
-        }
-        document.querySelectorAll('#navLinks a').forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('navLinks').classList.remove('mobile-open');
-            });
-        });
-    </script>
+    <script src="/static/js/site-effects.js" defer></script>
     {% block extra_scripts %}{% endblock %}
 </body>
 </html>

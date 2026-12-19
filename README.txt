@@ -1,4 +1,4 @@
-GiftAura About Us — reference implementation
+DecorMoments About Us — reference implementation
 
 Files:
 - templates/about.html

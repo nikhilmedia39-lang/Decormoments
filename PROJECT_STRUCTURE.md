@@ -1,4 +1,4 @@
-# GiftAura+ Project Structure
+# DecorMoments+ Project Structure
 
 Automatically Generated
 
@@ -87,7 +87,7 @@ gap
 ├── flow.md
 ├── main.py
 ├── PROJECT_STRUCTURE.md
-├── push_giftaura.bat
+├── push_DecorMoments.bat
 ├── README.md
 ├── README.txt
 └── requirements.txt

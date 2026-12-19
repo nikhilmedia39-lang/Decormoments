@@ -110,8 +110,8 @@
     ],
     "gallery": [
       "/static/images/celebrations/anniversary-gallery1.webp",
-      "/static/images/celebrations/anniversary-gallery2.png",
-      "/static/images/celebrations/anniversary-gallery3.webp"
+      "/static/images/celebrations/anniversary-gallery2.webp",
+      "/static/images/celebrations/aniversy.webp"
     ],
     "testimonials": [
       { "name": "Amit & Sneha", "review": "Our 10th anniversary was magical! The decor was beyond our expectations.", "rating": 5 }
@@ -171,11 +171,6 @@
       { "icon": "🕯️", "title": "LED candles (safe!)", "desc": "No fire hazard, just romance." },
       { "icon": "🎶", "title": "Soft music recommendations", "desc": "We suggest the perfect playlist." }
     ],
-    "gallery": [
-      "/static/images/celebrations/romantic-gallery1.webp",
-      "/static/images/celebrations/romantic-gallery2.webp",
-      "/static/images/celebrations/romantic-gallery3.webp"
-    ],
     "testimonials": [
       { "name": "Deepak & Ria", "review": "I proposed to my girlfriend with their setup – she said yes! It was perfect.", "rating": 5 }
     ],
@@ -233,11 +228,6 @@
       { "icon": "💌", "title": "Customised proposal script board", "desc": "Write your own words on a beautiful board." },
       { "icon": "🌹", "title": "Fresh flower petals", "desc": "Scattered petals for a dreamy path." },
       { "icon": "📷", "title": "Hidden camera friendly", "desc": "We can hide a camera to capture the moment." }
-    ],
-    "gallery": [
-      "/static/images/celebrations/proposal-gallery1.webp",
-      "/static/images/celebrations/proposal-gallery2.webp",
-      "/static/images/celebrations/proposal-gallery3.webp"
     ],
     "testimonials": [
       { "name": "Vikram & Anjali", "review": "The setup was breathtaking! She said yes immediately. Highly recommended!", "rating": 5 }
@@ -297,11 +287,6 @@
       { "icon": "📸", "title": "Props for photos", "desc": "Fun props for your guests to enjoy." },
       { "icon": "🍽️", "title": "Themed tableware", "desc": "Custom plates, napkins, and cups." }
     ],
-    "gallery": [
-      "/static/images/celebrations/cafe-gallery1.webp",
-      "/static/images/celebrations/cafe-gallery2.webp",
-      "/static/images/celebrations/cafe-gallery3.webp"
-    ],
     "testimonials": [
       { "name": "Nisha & Friends", "review": "We celebrated our bestie's birthday at the cafe – the decor made it so special!", "rating": 5 }
     ],
@@ -359,11 +344,6 @@
       { "icon": "🎨", "title": "Endless customisation", "desc": "We create anything you envision." },
       { "icon": "👩‍🎨", "title": "Direct designer collaboration", "desc": "Work one‑on‑one with our creative team." },
       { "icon": "💎", "title": "Use of premium materials", "desc": "High‑quality props and fabrics." }
-    ],
-    "gallery": [
-      "/static/images/celebrations/custom-gallery1.webp",
-      "/static/images/celebrations/custom-gallery2.webp",
-      "/static/images/celebrations/custom-gallery3.webp"
     ],
     "testimonials": [
       { "name": "Rita & Family", "review": "The custom theme they created for our anniversary was exactly what we wanted!", "rating": 5 }

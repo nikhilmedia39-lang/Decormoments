@@ -1,5 +1,5 @@
 {% extends 'shared/base.html' %}
-{% block title %}{{ category.title }} — GiftAura{% endblock %}
+{% block title %}{{ category.title }} — DecorMoments{% endblock %}
 {% block content %}
 
 <!-- ===== BREADCRUMB ===== -->
@@ -55,13 +55,15 @@
         </div>
 
         <div class="service-grid">
-            {% for service in category.services %}
+            {% for service in category.services[:3] %}
             <a href="#enquiry" class="service-card">
                 <div class="service-image">
                     {% if category.gallery and category.gallery[loop.index0] %}
-                    <img src="{{ category.gallery[loop.index0] }}" alt="{{ service }}">
+                    <img src="{{ category.gallery[loop.index0] }}" alt="{{ service }}" loading="lazy">
                     {% else %}
-                    <div class="service-placeholder">{{ category.icon }}</div>
+                    <div class="service-placeholder" aria-hidden="true">
+                        <span>{{ category.get('icon', '✦') }}</span>
+                    </div>
                     {% endif %}
                 </div>
                 <div class="service-content">
@@ -135,7 +137,7 @@
 <section class="category-section light-section">
     <div class="container">
         <div class="section-heading">
-            <span>✦ WHY GIFTAURA ✦</span>
+            <span>✦ WHY DecorMoments ✦</span>
             <h2>We Take Care of Every Detail</h2>
             <p>You enjoy the celebration. We take care of the setup.</p>
         </div>
@@ -206,7 +208,7 @@
         <div class="section-heading">
             <span>✦ CLIENT LOVE ✦</span>
             <h2>What Our Clients Say</h2>
-            <p>Real experiences from GiftAura customers.</p>
+            <p>Real experiences from DecorMoments customers.</p>
         </div>
         <div class="review-grid">
             {% for testimonial in category.testimonials %}
@@ -216,7 +218,7 @@
                 <p>{{ testimonial.review }}</p>
                 <div class="review-user">
                     <div class="avatar">{{ testimonial.name[0] }}</div>
-                    <div><strong>{{ testimonial.name }}</strong><small>GiftAura Customer</small></div>
+                    <div><strong>{{ testimonial.name }}</strong><small>DecorMoments Customer</small></div>
                 </div>
             </article>
             {% endfor %}
@@ -239,10 +241,13 @@
 
     <div class="faq-grid">
         {% for faq in category.faqs %}
-        <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-item">
+        <button class="faq-trigger" type="button" aria-expanded="false"
+                aria-controls="category-faq-answer-{{ loop.index }}">
             <span class="q">{{ faq.q }}</span>
-            <span class="plus">+</span>
-            <div class="faq-answer" style="display: none;">{{ faq.a }}</div>
+            <span class="plus" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-answer" id="category-faq-answer-{{ loop.index }}" aria-hidden="true">{{ faq.a }}</div>
         </div>
         {% endfor %}
     </div>
@@ -266,33 +271,5 @@
         </div>
     </div>
 </section>
-
-<!-- ===== FAQ TOGGLE SCRIPT (works with the new structure) ===== -->
-<script>
-function toggleFaq(element) {
-    const plus = element.querySelector('.plus');
-    const answer = element.querySelector('.faq-answer');
-    const isOpen = element.classList.contains('active');
-
-    // Optional: close other open FAQs (uncomment if you want only one open)
-    // document.querySelectorAll('.faq-item.active').forEach(el => {
-    //     if (el !== element) {
-    //         el.classList.remove('active');
-    //         el.querySelector('.plus').textContent = '+';
-    //         el.querySelector('.faq-answer').style.display = 'none';
-    //     }
-    // });
-
-    if (!isOpen) {
-        element.classList.add('active');
-        plus.textContent = '−';
-        answer.style.display = 'block';
-    } else {
-        element.classList.remove('active');
-        plus.textContent = '+';
-        answer.style.display = 'none';
-    }
-}
-</script>
 
 {% endblock %}

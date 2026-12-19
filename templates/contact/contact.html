@@ -1,6 +1,6 @@
 {% extends 'shared/base.html' %}
 
-{% block title %}Contact Us — GiftAura{% endblock %}
+{% block title %}Contact Us — DecorMoments{% endblock %}
 
 {% block content %}
 
@@ -11,72 +11,74 @@
     <div class="container">
         <div class="contact-grid">
 
-            <!-- Left: Info -->
+            <!-- ================= LEFT : INFO ================= -->
             <div class="contact-info">
                 <h1>Get in Touch</h1>
                 <p class="contact-intro">
                     We'd love to hear from you. Whether you have a question, feedback, or a custom request – reach out.
                 </p>
-             
-                    <div class="detail-item">
-                        <span class="icon">✉</span>
+
+                <div class="contact-details">
+
+                    <!-- Email (full width) -->
+                    <div class="detail-item email-item">
+                        <span class="icon" aria-hidden="true">✉</span>
                         <div>
                             <strong>Email</strong>
-                            <a href="mailto:team.giftaura@gmail.com">team.giftaura@gmail.com</a>
+                            <a href="mailto:team.DecorMoments@gmail.com">team.DecorMoments@gmail.com</a>
                         </div>
                     </div>
-                    <div class="detail-item">
-                        <span class="icon">📞</span>
+
+                    <!-- Phone -->
+                    <div class="detail-item phone-item">
+                        <span class="icon" aria-hidden="true">📞</span>
                         <div>
                             <strong>Phone</strong>
-                                <div>
-                                    <a href="tel:+918169351350">+91 8169351350</a>
-                                    <a href="tel:+918104704802">+91 8104704802</a>
-                                </div>
+                            <a href="tel:+918169351350">+91 81693 51350</a>
+                            <a href="tel:+918104704802">+91 81047 04802</a>
+                        </div>
                     </div>
-                    <div class="detail-item">
-                        <span class="icon">📍</span>
+
+                    <!-- Location -->
+                    <div class="detail-item location-item">
+                        <span class="icon" aria-hidden="true">📍</span>
                         <div>
                             <strong>Location</strong>
                             <span>Navi Mumbai, India</span>
                         </div>
                     </div>
+
                 </div>
             </div>
 
-            <!-- Right: Contact Form -->
+            <!-- ================= RIGHT : FORM ================= -->
             <div class="contact-form-wrap">
                 <h2>Send Us a Message</h2>
-                <p class="form-sub">We'll respond within 24 hours.</p>
+                <p class="form-sub">Fill in the form and we'll connect with you on WhatsApp.</p>
 
                 <form class="contact-form" id="contactForm" novalidate>
-                    <div class="form-group">
-                        <label for="contact-name">Full Name</label>
-                        <input type="text" id="contact-name" name="full_name" placeholder="Your name" required>
-                    </div>
 
-                    <div class="form-group">
-                        <label for="contact-email">Email Address</label>
-                        <input type="email" id="contact-email" name="email" placeholder="you@example.com" required>
+                    <div class="form-group full-width">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="full_name" placeholder="Enter your name"
+                            maxlength="100" autocomplete="name" enterkeyhint="next" aria-describedby="contact-form-message" required>
                     </div>
 
                     <div class="form-group full-width">
-                        <label for="contact-subject">Subject</label>
-                        <input type="text" id="contact-subject" name="subject" placeholder="Brief subject">
-                    </div>
-
-                    <div class="form-group full-width">
-                        <label for="contact-message">Message</label>
-                        <textarea id="contact-message" name="message" rows="5" placeholder="Tell us how we can help..." required></textarea>
+                        <label for="contact-message">How can we help you?</label>
+                        <textarea id="contact-message" name="message" rows="6"
+                            placeholder="Tell us about your celebration, event or decoration requirements..."
+                            maxlength="2000" aria-describedby="contact-form-message" required></textarea>
                     </div>
 
                     <button type="submit" class="btn-submit" id="contact-submit-btn">
-                        ✉ Send Message
+                        💬 Send Message via WhatsApp
                     </button>
 
                     <div class="form-micro" id="contact-form-message" aria-live="polite">
-                        We respect your privacy. Your data stays safe with us.
+                        Let's make your special moments unforgettable. ✨
                     </div>
+
                 </form>
             </div>
 
@@ -84,325 +86,438 @@
     </div>
 </section>
 
+
 <!-- ============================================================
-     STYLES (matching your theme)
+     STYLES — responsive, same theme
      ============================================================ -->
 <style>
+    /* ============================================================
+       SAFETY / BOX MODEL
+       ============================================================ */
+    .contact-page,
+    .contact-page *,
+    .contact-page *::before,
+    .contact-page *::after {
+        box-sizing: border-box;
+    }
+
+    /* ============================================================
+       PAGE + GRID
+       ============================================================ */
     .contact-page {
-        padding: 60px 0;
+        padding: clamp(32px, 6vw, 60px) 0;
         background: var(--color-body-bg);
     }
+
     .contact-grid {
         display: grid;
-        grid-template-columns: 1fr 1.5fr;
-        gap: 60px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: clamp(28px, 5vw, 60px);
         align-items: start;
     }
+
+    .contact-info {
+        min-width: 0;
+    }
+
     .contact-info h1 {
         font-family: var(--font-serif);
-        font-size: 36px;
-        margin-bottom: 12px;
+        font-size: clamp(26px, 3.4vw, 36px);
+        line-height: 1.2;
+        margin: 0 0 12px;
         color: var(--color-primary-dark);
     }
+
     .contact-intro {
         color: var(--color-text-secondary);
-        font-size: 16px;
-        line-height: 1.6;
-        margin-bottom: 30px;
+        font-size: clamp(15px, 1.4vw, 16px);
+        line-height: 1.65;
+        margin: 0 0 clamp(22px, 3vw, 30px);
     }
+
     /* ============================================================
-   CONTACT DETAILS
-   ============================================================ */
-
-.contact-details {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 30px;
-    row-gap: 24px;
-}
-
-/* Individual detail */
-.detail-item {
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    min-width: 0;
-}
-
-/* Email takes full width */
-.email-item {
-    grid-column: 1 / -1;
-}
-
-/* Icon */
-.detail-item .icon {
-    font-size: 22px;
-    width: 34px;
-    min-width: 34px;
-    text-align: center;
-    color: var(--color-primary-gold);
-    line-height: 1.4;
-}
-
-/* Labels */
-.detail-item strong {
-    display: block;
-    margin-bottom: 5px;
-
-    font-size: 12px;
-    color: var(--color-text-secondary);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* Contact values */
-.detail-item a,
-.detail-item span {
-    display: block;
-
-    color: var(--color-text-primary);
-    text-decoration: none;
-    font-size: 15px;
-    line-height: 1.5;
-}
-
-/* Phone numbers */
-.phone-item a {
-    margin-bottom: 2px;
-}
-
-.phone-item a:last-child {
-    margin-bottom: 0;
-}
-
-/* Hover */
-.detail-item a:hover {
-    color: var(--color-primary-gold);
-}
-
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 768px) {
-
+       CONTACT DETAILS
+       ============================================================ */
     .contact-details {
-        grid-template-columns: 1fr 1fr;
-        column-gap: 20px;
-        row-gap: 22px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: clamp(14px, 2.5vw, 30px);
+        row-gap: clamp(16px, 2.5vw, 24px);
     }
 
+    .detail-item {
+        display: flex;
+        gap: clamp(8px, 1.2vw, 14px);
+        align-items: flex-start;
+        min-width: 0;
+    }
+
+    /* Email takes the full row */
     .email-item {
         grid-column: 1 / -1;
     }
 
-    .detail-item {
-        gap: 10px;
+    .detail-item .icon {
+        flex: 0 0 auto;
+        width: clamp(26px, 3vw, 34px);
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.4;
+        text-align: center;
+        color: var(--color-primary-gold);
     }
 
-    .detail-item .icon {
-        width: 30px;
-        min-width: 30px;
-        font-size: 20px;
+    .detail-item>div {
+        min-width: 0;
+    }
+
+    .detail-item strong {
+        display: block;
+        margin-bottom: 5px;
+        font-size: clamp(11px, 1vw, 12px);
+        color: var(--color-text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
     .detail-item a,
     .detail-item span {
-        font-size: 14px;
-    }
-}
-
-
-/* ============================================================
-   VERY SMALL MOBILE
-   ============================================================ */
-
-@media (max-width: 480px) {
-
-    .contact-details {
-        column-gap: 12px;
+        display: block;
+        color: var(--color-text-primary);
+        text-decoration: none;
+        font-size: clamp(14px, 1.3vw, 15px);
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        /* long emails never overflow */
+        word-break: break-word;
     }
 
-    .detail-item {
-        gap: 7px;
+    .phone-item a+a {
+        margin-top: 2px;
     }
 
-    .detail-item .icon {
-        width: 26px;
-        min-width: 26px;
-        font-size: 18px;
+    @media (hover: hover) {
+        .detail-item a:hover {
+            color: var(--color-primary-gold);
+        }
     }
 
-    .detail-item a,
-    .detail-item span {
-        font-size: 13px;
-    }
-}
+    /* ============================================================
+       FORM CARD
+       ============================================================ */
     .contact-form-wrap {
         background: var(--color-white);
-        padding: 40px 35px;
+        padding: clamp(22px, 4vw, 40px) clamp(18px, 3.5vw, 35px);
         border-radius: var(--radius-occasion, 16px);
         box-shadow: var(--shadow-card);
+        min-width: 0;
     }
+
     .contact-form-wrap h2 {
         font-family: var(--font-serif);
-        font-size: 28px;
-        margin-bottom: 4px;
+        font-size: clamp(22px, 2.6vw, 28px);
+        line-height: 1.25;
+        margin: 0 0 6px;
         color: var(--color-primary-dark);
     }
+
     .contact-form-wrap .form-sub {
         color: var(--color-text-secondary);
         font-size: 14px;
-        margin-bottom: 25px;
+        line-height: 1.5;
+        margin: 0 0 clamp(18px, 3vw, 25px);
     }
+
+    /* ============================================================
+       FORM
+       ============================================================ */
     .contact-form {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(14px, 2vw, 18px);
     }
+
     .contact-form .full-width {
         grid-column: span 2;
     }
+
     .contact-form .form-group {
         display: flex;
         flex-direction: column;
-        gap: 5px;
+        gap: 6px;
+        min-width: 0;
     }
+
     .contact-form .form-group label {
         font-size: 13px;
         font-weight: 600;
         color: var(--color-text-primary);
     }
+
     .contact-form .form-group input,
     .contact-form .form-group textarea {
+        width: 100%;
+        max-width: 100%;
         background: var(--color-input-bg);
         border: 1px solid var(--color-border-light);
         border-radius: var(--radius-form);
-        padding: 10px 14px;
-        font-size: 14px;
+        padding: 12px 14px;
+        font-size: 15px;
         font-family: var(--font-sans);
         color: var(--color-text-primary);
         outline: none;
-        transition: border 0.3s;
-        width: 100%;
+        transition: border-color 0.3s;
         resize: vertical;
+        min-height: 46px;
     }
+
+    .contact-form .form-group textarea {
+        min-height: 130px;
+        line-height: 1.55;
+    }
+
     .contact-form .form-group input:focus,
     .contact-form .form-group textarea:focus {
         border-color: var(--color-primary-gold);
     }
+
+    /* ---------- Submit button ---------- */
     .contact-form .btn-submit {
         grid-column: span 2;
+        width: 100%;
         background: var(--color-primary-gold);
         color: var(--color-white);
         border: none;
-        padding: 14px;
+        padding: 14px 18px;
+        min-height: 52px;
         border-radius: var(--radius-btn);
         font-size: 16px;
         font-weight: 600;
         font-family: var(--font-sans);
+        line-height: 1.3;
         cursor: pointer;
         transition: background 0.3s, transform 0.2s;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
     }
-    .contact-form .btn-submit:hover {
-        background: var(--color-primary-gold-dark);
-        transform: translateY(-2px);
+
+    @media (hover: hover) {
+        .contact-form .btn-submit:hover {
+            background: var(--color-primary-gold-dark);
+            transform: translateY(-2px);
+        }
     }
+
+    .contact-form .btn-submit:active {
+        transform: translateY(0);
+    }
+
+    .contact-form .btn-submit:disabled {
+        opacity: 0.65;
+        cursor: not-allowed;
+        transform: none;
+    }
+
     .contact-form .form-micro {
         grid-column: span 2;
         font-size: 13px;
+        line-height: 1.5;
         color: var(--color-text-secondary);
         text-align: center;
-        margin-top: 6px;
+        margin-top: 4px;
     }
-    @media (max-width: 768px) {
+
+    /* ============================================================
+       RESPONSIVE — LAPTOP (≤1024px)
+       ============================================================ */
+    @media (max-width: 1024px) {
         .contact-grid {
-            grid-template-columns: 1fr;
-            gap: 40px;
+            gap: 36px;
         }
+    }
+
+    /* ============================================================
+       RESPONSIVE — TABLET / SMALL LAPTOP (≤900px)
+       ============================================================ */
+    @media (max-width: 900px) {
+        .contact-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+        }
+
+        .contact-details {
+            max-width: 560px;
+        }
+    }
+
+    /* ============================================================
+       RESPONSIVE — LARGE MOBILE / TABLET PORTRAIT (≤768px)
+       ============================================================ */
+    @media (max-width: 768px) {
         .contact-form {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
         }
+
         .contact-form .full-width,
         .contact-form .btn-submit,
         .contact-form .form-micro {
             grid-column: span 1;
         }
+
+        /* 16px stops iOS Safari from auto-zooming on focus */
+        .contact-form .form-group input,
+        .contact-form .form-group textarea {
+            font-size: 16px;
+        }
+
+        .contact-details {
+            max-width: none;
+        }
+    }
+
+    /* ============================================================
+       RESPONSIVE — MOBILE (≤480px)
+       ============================================================ */
+    @media (max-width: 480px) {
+        .contact-page {
+            padding: 28px 0;
+        }
+
+        .contact-details {
+            column-gap: 12px;
+            row-gap: 18px;
+        }
+
+        .detail-item {
+            gap: 8px;
+        }
+
+        .contact-form .btn-submit {
+            font-size: 15px;
+            padding: 13px 12px;
+            min-height: 50px;
+        }
+
+        .contact-form .form-micro {
+            font-size: 12.5px;
+        }
+    }
+
+    /* ============================================================
+       RESPONSIVE — VERY SMALL PHONES (≤380px)
+       ============================================================ */
+    @media (max-width: 380px) {
+        .contact-details {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    /* ============================================================
+       REDUCED MOTION
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+
+        .contact-form .btn-submit,
+        .contact-form .form-group input,
+        .contact-form .form-group textarea {
+            transition: none;
+        }
+
+        .contact-form .btn-submit:hover {
+            transform: none;
+        }
     }
 </style>
 
+
 <!-- ============================================================
-     JAVASCRIPT – sends data to Google Apps Script
+     SCRIPT
      ============================================================ -->
 <script>
-    (function() {
-        // ---------- CONFIG ----------
-        // Use the same Apps Script URL as the Dream Gift form
-        const APPS_SCRIPT_URL =
-            "https://script.google.com/macros/s/AKfycbztSjWWv57guQ1kMZLBdDe1FMDe5ksYIDAZGXWmG5bbJ2VVgzSUsdCWDsm7BPWixko8/exec";
+    (function () {
+        "use strict";
 
-        // ---------- DOM REFS ----------
+        // ==========================================
+        // DECORMOMENTS WHATSAPP CONFIGURATION
+        // ==========================================
+        const WHATSAPP_NUMBER = "919049813168";
+
+        // ==========================================
+        // FORM ELEMENTS
+        // ==========================================
         const form = document.getElementById("contactForm");
         const nameInput = document.getElementById("contact-name");
-        const emailInput = document.getElementById("contact-email");
-        const subjectInput = document.getElementById("contact-subject");
         const messageInput = document.getElementById("contact-message");
-        const submitBtn = document.getElementById("contact-submit-btn");
         const messageEl = document.getElementById("contact-form-message");
+        const submitBtn = document.getElementById("contact-submit-btn");
 
-        // ---------- FORM SUBMIT ----------
-        form.addEventListener("submit", async function(e) {
+        if (!form || !nameInput || !messageInput || !messageEl || !submitBtn) {
+            console.error("DecorMoments contact form elements not found.");
+            return;
+        }
+
+        // ==========================================
+        // SUBMIT CONTACT FORM
+        // ==========================================
+        form.addEventListener("submit", function (e) {
             e.preventDefault();
 
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = "Sending…";
-            messageEl.textContent = "Please wait…";
-            messageEl.style.color = "";
-            messageEl.style.fontWeight = "normal";
+            if (!form.reportValidity()) return;
 
-            try {
-                // Validate
-                if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
-                    throw new Error("Please fill in all required fields.");
-                }
+            const name = nameInput.value.trim();
+            const message = messageInput.value.trim();
 
-                // Build payload – note form_type: "contact"
-                const payload = {
-                    form_type: "contact",
-                    full_name: nameInput.value.trim(),
-                    email: emailInput.value.trim(),
-                    subject: subjectInput.value.trim(),
-                    message: messageInput.value.trim()
-                };
-
-                // Send to Apps Script
-                await fetch(APPS_SCRIPT_URL, {
-                    method: "POST",
-                    mode: "no-cors",   // we can't read the response, but that's okay
-                    headers: {
-                        "Content-Type": "text/plain;charset=utf-8"
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                // Show success
-                messageEl.textContent = "✓ Your message has been sent. We'll get back to you soon.";
-                messageEl.style.color = "#24734e";
-                messageEl.style.fontWeight = "500";
-
-                // Reset form
-                form.reset();
-
-            } catch (error) {
-                console.error("Contact Form Error:", error);
-                messageEl.textContent = error.message || "Something went wrong. Please try again.";
-                messageEl.style.color = "#b42318";
-                messageEl.style.fontWeight = "500";
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = "✉ Send Message";
+            if (!name || !message) {
+                messageEl.textContent = "Please enter your name and message.";
+                messageEl.dataset.state = "error";
+                return;
             }
+
+            // ==========================================
+            // CUSTOMER WHATSAPP MESSAGE
+            // ==========================================
+            const whatsappMessage = [
+                "Hello DecorMoments! ✨",
+                "",
+                "I visited your website and would love to enquire about your decoration services.",
+                "",
+                `👤 Name: ${name}`,
+                "",
+                "💬 My Enquiry:",
+                message,
+                "",
+
+                "Looking forward to hearing from you!",
+                "",
+                "Thank you! ❤️"
+            ].join("\n");
+
+            // ==========================================
+            // CREATE WHATSAPP LINK
+            // ==========================================
+            const whatsappURL =
+                `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
+
+            // ==========================================
+            // OPEN WHATSAPP (synchronous from the click)
+            // ==========================================
+            const whatsappWindow = window.open(whatsappURL, "_blank");
+
+            if (!whatsappWindow) {
+                messageEl.textContent =
+                    "Unable to open WhatsApp. Please allow pop-ups for this site and try again.";
+                messageEl.dataset.state = "error";
+                return;
+            }
+
+            // ==========================================
+            // SUCCESS MESSAGE
+            // ==========================================
+            messageEl.textContent =
+                "WhatsApp is ready! Please tap Send to share your enquiry. ❤️";
+            messageEl.dataset.state = "success";
+
+            // Optional: clear the fields after sending
+            form.reset();
         });
 
     })();

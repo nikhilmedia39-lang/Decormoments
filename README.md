@@ -1,6 +1,6 @@
-# 🎁 GiftAura+ – Premium Customized Gifts E-Commerce Platform
+# 🎁 DecorMoments+ – Premium Customized Gifts E-Commerce Platform
 
-**GiftAura+** is a modern, fully responsive e-commerce web application for discovering and ordering handcrafted, personalized gifts for every occasion. Built with **FastAPI**, **Jinja2**, and modern frontend technologies, the project demonstrates enterprise-grade component-based architecture, responsive design, and elegant user experience.
+**DecorMoments+** is a modern, fully responsive e-commerce web application for discovering and ordering handcrafted, personalized gifts for every occasion. Built with **FastAPI**, **Jinja2**, and modern frontend technologies, the project demonstrates enterprise-grade component-based architecture, responsive design, and elegant user experience.
 
 **Last Updated:** 2026-09-01  
 **Version:** 1.0.0+  
@@ -10,7 +10,7 @@
 
 ## 📊 Project Overview
 
-GiftAura+ is an end-to-end gift e-commerce platform that bridges the gap between gift seekers and custom gift creators. The application serves multiple user flows:
+DecorMoments+ is an end-to-end gift e-commerce platform that bridges the gap between gift seekers and custom gift creators. The application serves multiple user flows:
 
 1. **Browse & Discover** – Users explore curated gift categories and occasions
 2. **Search & Filter** – Dynamic product discovery through search functionality
@@ -74,7 +74,7 @@ gap/
 ├── Dockerfile                       # Docker configuration
 ├── .gitignore                       # Git ignore rules
 ├── .dockerignore                    # Docker ignore rules
-├── push_giftaura.bat                # Deployment batch script
+├── push_DecorMoments.bat                # Deployment batch script
 ├── README.md                        # This file
 ├── PROJECT_STRUCTURE.md             # Auto-generated structure
 │
@@ -155,7 +155,7 @@ gap/
 
 ## 🔌 API Endpoints & Routing
 
-GiftAura+ provides the following HTTP endpoints (FastAPI routes):
+DecorMoments+ provides the following HTTP endpoints (FastAPI routes):
 
 ### Page Routes (GET)
 | Endpoint | Template | Purpose |
@@ -328,8 +328,8 @@ pip --version
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/nikhilsarojbwr-stack/New_GiftAura
-cd New_GiftAura
+git clone https://github.com/nikhilsarojbwr-stack/New_DecorMoments
+cd New_DecorMoments
 ```
 
 ### Step 2: Create Virtual Environment
@@ -369,7 +369,7 @@ Open browser → `http://127.0.0.1:8000`
 Create a `.env` file (optional):
 ```
 DEBUG=True
-DATABASE_URL=mongodb://localhost:27017/giftaura
+DATABASE_URL=mongodb://localhost:27017/DecorMoments
 API_KEY=your_api_key
 ```
 
@@ -420,7 +420,7 @@ async def new_page(request: Request):
 from fastapi import FastAPI, Request
 
 # 2. Initialize FastAPI app
-app = FastAPI(title="GiftAura+")
+app = FastAPI(title="DecorMoments+")
 
 # 3. Mount static files
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -469,12 +469,12 @@ All templates use Jinja2 syntax:
 
 ### Build Docker Image
 ```bash
-docker build -t giftaura:latest .
+docker build -t DecorMoments:latest .
 ```
 
 ### Run Container
 ```bash
-docker run -p 8000:8000 giftaura:latest
+docker run -p 8000:8000 DecorMoments:latest
 ```
 
 ### Docker Compose (Optional)
@@ -781,4 +781,4 @@ If you have any questions or suggestions, feel free to open an issue or submit a
 
 ---
 
-## 🌟 GiftAura+ – Making Gift Giving Personal
+## 🌟 DecorMoments+ – Making Gift Giving Personal

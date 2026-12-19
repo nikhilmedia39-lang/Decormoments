@@ -2,219 +2,6 @@
      HEADER / NAVBAR
      ============================================================ -->
 
-<style>
-
-/* ============================================================
-   NAVBAR LOGO
-   ============================================================ */
-
-.logo-wrapper {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.logo-link {
-    display: flex;
-    align-items: center;
-    text-decoration: none;
-    line-height: 0;
-}
-
-.site-logo {
-    display: block !important;
-    width: 150px !important;
-    height: auto !important;
-    max-width: 150px !important;
-    object-fit: contain !important;
-}
-
-
-/* ============================================================
-   HEADER
-   ============================================================ */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 20px;
-    /* Remove extra bottom space from navbar */
-
-
-}
-
-
-/* ============================================================
-   NAV LINKS
-   ============================================================ */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.nav-link {
-    text-decoration: none;
-}
-
-
-/* ============================================================
-   MOBILE NAVIGATION — CLEAN LAYOUT
-   ============================================================ */
-
-@media (max-width: 992px) {
-
-    .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-
-        padding: 12px 18px !important;
-
-        min-height: 64px;
-    }
-
-    /* Logo */
-    .logo-wrapper {
-        flex: 0 0 auto;
-    }
-
-    .site-logo {
-        width: 145px !important;
-        max-width: 145px !important;
-        height: auto !important;
-    }
-
-    /* Hamburger */
-    .header-actions {
-        display: flex;
-        align-items: center;
-        margin-left: auto;
-    }
-
-    .hamburger {
-        display: flex !important;
-
-        width: 26px;
-        height: 22px;
-
-        flex-direction: column;
-        justify-content: space-between;
-
-        cursor: pointer;
-    }
-
-    .hamburger span {
-        display: block;
-
-        width: 26px;
-        height: 2px;
-
-        background: var(--color-white);
-
-        border-radius: 2px;
-
-        transition: all 0.25s ease;
-    }
-
-    /* Hide links initially */
-    .nav-links {
-        display: none !important;
-    }
-
-    /* Mobile menu when opened */
-    .nav-links.mobile-open {
-        display: flex !important;
-
-        position: absolute;
-
-        top: 100%;
-        left: 0;
-        right: 0;
-
-        width: 100%;
-
-        flex-direction: column;
-        align-items: stretch;
-
-        gap: 0;
-
-        background: var(--color-primary-dark);
-
-        padding: 8px 18px 14px;
-
-        box-sizing: border-box;
-
-        border-top: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .nav-links.mobile-open .nav-link {
-        display: block;
-
-        padding: 13px 4px;
-
-        width: 100%;
-
-        font-size: 15px;
-
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-
-    .nav-links.mobile-open .nav-link:last-child {
-        border-bottom: none;
-    }
-
-    /* Hamburger animation */
-    .hamburger.open span:nth-child(1) {
-        transform: translateY(10px) rotate(45deg);
-    }
-
-    .hamburger.open span:nth-child(2) {
-        opacity: 0;
-    }
-
-    .hamburger.open span:nth-child(3) {
-        transform: translateY(-10px) rotate(-45deg);
-    }
-}
-
-
-/* ============================================================
-   SMALL MOBILE
-   ============================================================ */
-
-@media (max-width: 600px) {
-
-    .site-header {
-        padding: 10px 16px !important;
-        min-height: 60px;
-    }
-
-    .site-logo {
-        width: 140px !important;
-        max-width: 140px !important;
-    }
-
-    .hamburger,
-    .hamburger span {
-        width: 25px;
-    }
-}
-
-</style>
-
-
 <header class="site-header" id="header">
 
     <!-- ========================================================
@@ -227,7 +14,7 @@
 
             <img
                 src="/static/images/logo2.png"
-                alt="GiftAura"
+                alt="DecorMoments"
                 class="site-logo"
             >
 
@@ -240,17 +27,16 @@
          NAV LINKS
          ======================================================== -->
 
-    <nav class="nav-links" id="navLinks">
-
-        <a href="/" class="nav-link">
+    <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="/" class="nav-link{% if request.url.path == '/' %} active{% endif %}"{% if request.url.path == '/' %} aria-current="page"{% endif %}>
             Home
         </a>
 
-        <a href="/about" class="nav-link">
+        <a href="/about" class="nav-link{% if request.url.path == '/about' %} active{% endif %}"{% if request.url.path == '/about' %} aria-current="page"{% endif %}>
             About Us
         </a>
 
-        <a href="/contact" class="nav-link">
+        <a href="/contact" class="nav-link{% if request.url.path == '/contact' %} active{% endif %}"{% if request.url.path == '/contact' %} aria-current="page"{% endif %}>
             Contact
         </a>
 
@@ -263,92 +49,38 @@
 
     <div class="header-actions">
 
-        <div
+        {% if request.url.path == '/' %}
+        <button
+            class="home-theme-toggle"
+            type="button"
+            data-home-theme-toggle
+            aria-label="Switch to night theme"
+            aria-pressed="false"
+            title="Switch to night theme"
+        >
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" />
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+        </button>
+        {% endif %}
+
+        <button
             class="hamburger"
             id="hamburger"
-            onclick="toggleMobileNav()"
+            type="button"
+            aria-controls="navLinks"
+            aria-expanded="false"
+            aria-label="Open navigation menu"
         >
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+        </button>
 
     </div>
 
 </header>
-
-
-<!-- ============================================================
-     NAVBAR SCRIPT
-     ============================================================ -->
-
-<script>
-
-document.addEventListener('DOMContentLoaded', function() {
-
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('.nav-link');
-
-    navLinks.forEach(link => {
-
-        link.classList.remove('active');
-
-        const linkPath = link.getAttribute('href');
-
-        if (
-            linkPath === currentPath ||
-            (currentPath === '/' && linkPath === '/')
-        ) {
-            link.classList.add('active');
-        }
-
-        if (
-            currentPath === linkPath + '/' ||
-            linkPath === currentPath + '/'
-        ) {
-            link.classList.add('active');
-        }
-
-    });
-
-});
-
-
-/* ============================================================
-   MOBILE NAV TOGGLE
-   ============================================================ */
-
-function toggleMobileNav() {
-
-    const nav = document.getElementById('navLinks');
-    const hamburger = document.getElementById('hamburger');
-
-    nav.classList.toggle('mobile-open');
-    hamburger.classList.toggle('open');
-
-}
-
-
-/* ============================================================
-   CLOSE MOBILE MENU
-   ============================================================ */
-
-document.querySelectorAll('.nav-link').forEach(link => {
-
-    link.addEventListener('click', function() {
-
-        const nav = document.getElementById('navLinks');
-        const hamburger = document.getElementById('hamburger');
-
-        if (window.innerWidth <= 992) {
-
-            nav.classList.remove('mobile-open');
-            hamburger.classList.remove('open');
-
-        }
-
-    });
-
-});
-
-</script>

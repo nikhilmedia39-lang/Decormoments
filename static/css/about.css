@@ -4,34 +4,27 @@
    Cream + Deep Green + Antique Gold
 ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@400;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
-
-
 /* ============================================================
    VARIABLES
 ============================================================ */
 
 :root {
-    --ga-cream: #f7f3e9;
-    --ga-paper: #fffdf7;
-    --ga-white: #ffffff;
+    --ga-cream: var(--color-body-bg);
+    --ga-paper: var(--color-white);
+    --ga-white: var(--color-white);
 
     --ga-green: var(--color-primary-dark);
     --ga-green-dark: var(--color-footer-bg);
-    --ga-green-soft: var(--color-primary-dark);
+    --ga-green-soft: var(--color-primary-green);
 
-    --ga-gold: #c58b35;
-    --ga-gold-light: #d9b16a;
+    --ga-gold: var(--color-primary-gold);
+    --ga-gold-light: var(--color-champagne);
 
-    --ga-text: #172923;
-    --ga-muted: #626863;
+    --ga-text: var(--color-text-primary);
+    --ga-muted: var(--color-text-secondary);
 
-    --ga-border: #e2d7c4;
-    --ga-shadow: rgba(30, 27, 19, .09);
-
-    --font-serif: 'Playfair Display', 'Merriweather', serif;
-    --font-sans: 'Poppins', 'Montserrat', sans-serif;
-    --font-script: 'Great Vibes', 'Dancing Script', cursive;
+    --ga-border: var(--color-border-light);
+    --ga-shadow: rgba(39, 71, 59, 0.09);
 }
 
 
@@ -102,7 +95,7 @@
 
     overflow: hidden;
 
-    background-color: #f8f4eb;
+    background-color: var(--color-body-bg);
 
     background-size: cover;
     background-position: center center;
@@ -117,16 +110,14 @@
 .ga-home-hero {
 
     background-image:
-        linear-gradient(
-            90deg,
-            rgba(248,244,235,.99) 0%,
-            rgba(248,244,235,.97) 23%,
-            rgba(248,244,235,.90) 34%,
-            rgba(248,244,235,.68) 44%,
-            rgba(248,244,235,.38) 54%,
-            rgba(248,244,235,.12) 65%,
-            rgba(248,244,235,0) 76%
-        ),
+        linear-gradient(90deg,
+            rgba(247, 245, 239, .99) 0%,
+            rgba(247, 245, 239, .97) 23%,
+            rgba(247, 245, 239, .90) 34%,
+            rgba(247, 245, 239, .68) 44%,
+            rgba(247, 245, 239, .38) 54%,
+            rgba(247, 245, 239, .12) 65%,
+            rgba(247, 245, 239, 0) 76%),
         var(--img-home-hero-banner);
 }
 
@@ -138,16 +129,14 @@
 .ga-about-hero {
 
     background-image:
-        linear-gradient(
-            90deg,
-            rgba(248,244,235,.99) 0%,
-            rgba(248,244,235,.97) 23%,
-            rgba(248,244,235,.90) 34%,
-            rgba(248,244,235,.68) 44%,
-            rgba(248,244,235,.38) 54%,
-            rgba(248,244,235,.12) 65%,
-            rgba(248,244,235,0) 76%
-        ),
+        linear-gradient(90deg,
+            rgba(247, 245, 239, .99) 0%,
+            rgba(247, 245, 239, .97) 23%,
+            rgba(247, 245, 239, .90) 34%,
+            rgba(247, 245, 239, .68) 44%,
+            rgba(247, 245, 239, .38) 54%,
+            rgba(247, 245, 239, .12) 65%,
+            rgba(247, 245, 239, 0) 76%),
         var(--img-hero-event-scene);
 }
 
@@ -168,11 +157,9 @@
     z-index: 1;
 
     background:
-        linear-gradient(
-            180deg,
-            rgba(255,255,255,.02),
-            rgba(0,0,0,.035)
-        );
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .02),
+            rgba(0, 0, 0, .035));
 
     pointer-events: none;
 }
@@ -202,10 +189,7 @@
     align-items: flex-start;
 
     padding:
-        70px
-        clamp(35px, 6vw, 100px)
-        70px
-        clamp(50px, 9vw, 145px);
+        70px clamp(35px, 6vw, 100px) 70px clamp(50px, 9vw, 145px);
 }
 
 
@@ -233,9 +217,7 @@
     transform: translateY(-50%);
 
     background:
-        var(--img-branch-left)
-        left center / contain
-        no-repeat;
+        var(--img-branch-left) left center / contain no-repeat;
 
     opacity: .55;
 
@@ -322,9 +304,7 @@
 .ga-home-hero .ga-divider {
 
     margin:
-        16px
-        0
-        14px;
+        16px 0 14px;
 
     color: var(--color-primary-gold);
 
@@ -348,11 +328,9 @@
     max-width: 440px;
 
     margin:
-        0
-        0
-        12px;
+        0 0 12px;
 
-    color: #333030;
+    color: var(--color-text-primary);
 
     font-family: var(--font-sans);
 
@@ -372,9 +350,7 @@
 .ga-about-hero .ga-script {
 
     margin:
-        7px
-        0
-        18px;
+        7px 0 18px;
 
     color: var(--color-primary-gold);
 
@@ -423,12 +399,10 @@
     width: auto;
 
     padding:
-        11px
-        22px;
+        11px 22px;
 
     border:
-        1px solid
-        var(--color-primary-gold);
+        1px solid var(--color-primary-gold);
 
     border-radius: 4px;
 
@@ -468,8 +442,7 @@
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 22px
-        rgba(193,155,84,.25);
+        0 8px 22px rgba(199, 166, 106, .25);
 }
 
 
@@ -500,17 +473,15 @@
     min-height: 44px;
 
     padding:
-        11px
-        22px;
+        11px 22px;
 
     border:
-        1px solid
-        var(--color-primary-gold);
+        1px solid var(--color-primary-gold);
 
     border-radius: 4px;
 
     background:
-        rgba(255,255,255,.32);
+        rgba(255, 255, 255, .32);
 
     color:
         var(--color-primary-green);
@@ -568,8 +539,7 @@
     padding-top: 17px;
 
     border-top:
-        1px solid
-        rgba(193,155,84,.38);
+        1px solid rgba(199, 166, 106, .38);
 }
 
 
@@ -647,8 +617,7 @@
         width: 60%;
 
         padding:
-            60px
-            5%;
+            60px 5%;
     }
 
 
@@ -684,15 +653,13 @@
     .ga-home-hero {
 
         background-image:
-            linear-gradient(
-                180deg,
-                rgba(248,244,235,.98) 0%,
-                rgba(248,244,235,.95) 38%,
-                rgba(248,244,235,.70) 52%,
-                rgba(248,244,235,.30) 66%,
-                rgba(248,244,235,.05) 78%,
-                rgba(248,244,235,0) 100%
-            ),
+            linear-gradient(180deg,
+                rgba(247, 245, 239, .98) 0%,
+                rgba(247, 245, 239, .95) 38%,
+                rgba(247, 245, 239, .70) 52%,
+                rgba(247, 245, 239, .30) 66%,
+                rgba(247, 245, 239, .05) 78%,
+                rgba(247, 245, 239, 0) 100%),
             var(--hero-mobile-image);
     }
 
@@ -719,8 +686,7 @@
         min-height: 450px;
 
         padding:
-            48px
-            7%;
+            48px 7%;
 
         text-align: center;
 
@@ -787,8 +753,7 @@
     .ga-home-hero .ga-hero-copy {
 
         padding:
-            42px
-            6%;
+            42px 6%;
     }
 
 
@@ -825,15 +790,12 @@
 .ga-people {
 
     padding:
-        26px
-        5%
-        34px;
+        26px 5% 34px;
 
     background: var(--ga-cream);
 
     border-top:
-        1px solid
-        rgba(180,150,100,.18);
+        1px solid rgba(180, 150, 100, .18);
 }
 
 
@@ -921,7 +883,7 @@
 }
 
 
-.ga-person-copy > span {
+.ga-person-copy>span {
 
     display: block;
 
@@ -1002,15 +964,12 @@
 .ga-timeline {
 
     padding:
-        25px
-        4%
-        32px;
+        25px 4% 32px;
 
     background: var(--ga-paper);
 
     border-top:
-        1px solid
-        rgba(164,139,92,.22);
+        1px solid rgba(164, 139, 92, .22);
 }
 
 
@@ -1069,8 +1028,7 @@
     padding: 3px;
 
     border:
-        1px solid
-        var(--ga-gold);
+        1px solid var(--ga-gold);
 
     border-radius: 50%;
 
@@ -1101,17 +1059,14 @@
     height: 28px;
 
     margin:
-        -13px
-        auto
-        9px;
+        -13px auto 9px;
 
     display: grid;
 
     place-items: center;
 
     border:
-        1px solid
-        var(--ga-gold);
+        1px solid var(--ga-gold);
 
     border-radius: 50%;
 
@@ -1178,16 +1133,12 @@
     overflow: hidden;
 
     padding:
-        25px
-        5%
-        29px;
+        25px 5% 29px;
 
     background:
-        linear-gradient(
-            110deg,
+        linear-gradient(110deg,
             var(--ga-green-dark),
-            var(--ga-green)
-        );
+            var(--ga-green));
 }
 
 
@@ -1235,8 +1186,7 @@
     min-height: 125px;
 
     padding:
-        20px
-        25px;
+        20px 25px;
 
     display: grid;
 
@@ -1248,13 +1198,12 @@
     align-items: center;
 
     border:
-        1px solid
-        rgba(197,139,53,.75);
+        1px solid rgba(197, 139, 53, .75);
 
     border-radius: 6px;
 
     background:
-        rgba(0,0,0,.12);
+        rgba(0, 0, 0, .12);
 }
 
 
@@ -1350,9 +1299,7 @@
 .ga-trust {
 
     padding:
-        26px
-        3.5%
-        30px;
+        26px 3.5% 30px;
 
     background: var(--ga-cream);
 }
@@ -1378,20 +1325,17 @@
     min-height: 140px;
 
     padding:
-        18px
-        11px
-        15px;
+        18px 11px 15px;
 
     text-align: center;
 
     border:
-        1px solid
-        var(--ga-border);
+        1px solid var(--ga-border);
 
     border-radius: 6px;
 
     background:
-        rgba(255,255,255,.42);
+        rgba(255, 255, 255, .42);
 
     transition:
         transform .2s ease,
@@ -1404,8 +1348,7 @@
     transform: translateY(-3px);
 
     box-shadow:
-        0 10px 25px
-        rgba(45,35,20,.08);
+        0 10px 25px rgba(45, 35, 20, .08);
 }
 
 
@@ -1433,9 +1376,7 @@
 .ga-trust-card h3 {
 
     margin:
-        8px
-        0
-        8px;
+        8px 0 8px;
 
     color: #26302b;
 
@@ -1476,9 +1417,7 @@
 .ga-stories {
 
     padding:
-        18px
-        4%
-        30px;
+        18px 4% 30px;
 
     background: var(--ga-paper);
 }
@@ -1507,16 +1446,14 @@
         14px;
 
     border:
-        1px solid
-        var(--ga-border);
+        1px solid var(--ga-border);
 
     border-radius: 7px;
 
     background: #fffdf9;
 
     box-shadow:
-        0 5px 18px
-        rgba(40,32,20,.035);
+        0 5px 18px rgba(40, 32, 20, .035);
 }
 
 
@@ -1574,9 +1511,7 @@
     min-height: 68px;
 
     margin:
-        0
-        0
-        11px;
+        0 0 11px;
 
     color: #525a55;
 
@@ -1608,7 +1543,7 @@
 }
 
 
-.ga-story-card > span {
+.ga-story-card>span {
 
     display: block;
 
@@ -1634,8 +1569,7 @@
     display: grid;
 
     grid-template-columns:
-        43%
-        57%;
+        43% 57%;
 
     overflow: hidden;
 
@@ -1651,27 +1585,20 @@
     z-index: 2;
 
     padding:
-        28px
-        30px
-        25px
-        clamp(35px, 9vw, 120px);
+        28px 30px 25px clamp(35px, 9vw, 120px);
 
     background:
-        linear-gradient(
-            90deg,
+        linear-gradient(90deg,
             var(--color-primary-dark) 0%,
-            rgba(17,35,26,.96) 68%,
-            rgba(17,35,26,.55) 100%
-        );
+            rgba(17, 35, 26, .96) 68%,
+            rgba(17, 35, 26, .55) 100%);
 }
 
 
 .ga-cta-copy h2 {
 
     margin:
-        7px
-        0
-        10px;
+        7px 0 10px;
 
     color: #fffdf7;
 
@@ -1694,9 +1621,7 @@
     max-width: 320px;
 
     margin:
-        0
-        0
-        14px;
+        0 0 14px;
 
     color: #e8ebe6;
 
@@ -1739,9 +1664,7 @@
 .ga-final-line {
 
     padding:
-        22px
-        20px
-        19px;
+        22px 20px 19px;
 
     text-align: center;
 
@@ -1814,8 +1737,7 @@
     .ga-about-hero {
 
         grid-template-columns:
-            45%
-            55%;
+            45% 55%;
     }
 
 
@@ -1852,8 +1774,7 @@
         min-height: 450px;
 
         padding:
-            60px
-            8%;
+            60px 8%;
 
         text-align: center;
 
@@ -1925,8 +1846,7 @@
     .ga-cta-copy {
 
         padding:
-            40px
-            8%;
+            40px 8%;
     }
 
 
@@ -1955,9 +1875,7 @@
         min-height: auto;
 
         padding:
-            48px
-            7%
-            45px;
+            48px 7% 45px;
     }
 
 
@@ -2143,7 +2061,7 @@
 
 .ga-kicker,
 .ga-hero-copy p,
-.ga-person-copy > span,
+.ga-person-copy>span,
 .ga-person-copy p,
 .ga-timeline-item p,
 .ga-belief span,
@@ -2152,7 +2070,7 @@
 .ga-trust-card p,
 .ga-story-card p,
 .ga-story-card strong,
-.ga-story-card > span,
+.ga-story-card>span,
 .ga-cta-copy p {
     font-family: var(--font-sans);
 }
@@ -2183,7 +2101,7 @@
     line-height: 1.05;
 }
 
-.ga-person-copy > span {
+.ga-person-copy>span {
     font-size: 12px;
 }
 
@@ -2203,7 +2121,7 @@
 }
 
 .ga-timeline-item p,
-.ga-story-card > span {
+.ga-story-card>span {
     font-size: 12px;
 }
 

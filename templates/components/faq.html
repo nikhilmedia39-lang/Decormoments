@@ -1,129 +1,6 @@
 {% block content %}
-<style>
-    /* --- FAQ — medium spacing, smaller text --- */
-    .section-faq .faq-grid {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 24px !important;
-        max-width: 1000px !important;
-        margin: 0 auto !important;
-        padding: 0 30px !important;
-    }
-
-    .section-faq .faq-item {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        background: #ffffff !important;
-        padding: 28px 34px !important;   /* ← medium internal space */
-        border-radius: 16px !important;
-        border: 1px solid #e2d7c4 !important;
-        box-shadow: 0 4px 20px rgba(30, 27, 19, 0.05) !important;
-        cursor: pointer !important;
-        transition: all 0.25s ease !important;
-    }
-
-    .section-faq .faq-item .q {
-        flex: 1 !important;
-        font-size: 14px !important;      /* ← 14px question */
-        font-weight: 600 !important;
-        color: #172923 !important;
-        line-height: 1.5 !important;
-        padding-right: 24px !important;
-        font-family: 'Poppins', 'Montserrat', sans-serif !important;
-        margin: 0 !important;
-    }
-
-    .section-faq .faq-item .plus {
-        font-size: 26px !important;
-        font-weight: 300 !important;
-        color: #c58b35 !important;
-        flex-shrink: 0 !important;
-        width: 30px !important;
-        text-align: right !important;
-        transition: transform 0.3s ease !important;
-    }
-
-    .section-faq .faq-item .faq-answer {
-        flex-basis: 100% !important;
-        margin-top: 18px !important;
-        padding-top: 20px !important;
-        padding-bottom: 2px !important;
-        border-top: 2px solid rgba(197, 139, 53, 0.2) !important;
-    }
-
-    .section-faq .faq-item .faq-answer p {
-        font-size: 13px !important;      /* ← 13px answer text */
-        line-height: 1.7 !important;
-        color: #626863 !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        font-family: 'Poppins', 'Montserrat', sans-serif !important;
-    }
-
-    .section-faq .faq-item:hover {
-        border-color: #c58b35 !important;
-        box-shadow: 0 8px 28px rgba(197, 139, 53, 0.08) !important;
-    }
-
-    .section-faq .faq-item.active {
-        border-color: #c58b35 !important;
-        background: rgba(247, 243, 233, 0.5) !important;
-    }
-
-    /* --- responsive --- */
-    @media (max-width: 768px) {
-        .section-faq .faq-item {
-            padding: 22px 26px !important;
-        }
-        .section-faq .faq-item .q {
-            font-size: 13px !important;
-            padding-right: 18px !important;
-        }
-        .section-faq .faq-item .plus {
-            font-size: 24px !important;
-            width: 28px !important;
-        }
-        .section-faq .faq-item .faq-answer {
-            margin-top: 16px !important;
-            padding-top: 18px !important;
-        }
-        .section-faq .faq-item .faq-answer p {
-            font-size: 12px !important;
-            line-height: 1.6 !important;
-        }
-    }
-
-    @media (max-width: 480px) {
-        .section-faq .faq-grid {
-            gap: 18px !important;
-            padding: 0 14px !important;
-        }
-        .section-faq .faq-item {
-            padding: 18px 20px !important;
-            border-radius: 14px !important;
-        }
-        .section-faq .faq-item .q {
-            font-size: 12px !important;
-            padding-right: 14px !important;
-        }
-        .section-faq .faq-item .plus {
-            font-size: 22px !important;
-            width: 24px !important;
-        }
-        .section-faq .faq-item .faq-answer {
-            margin-top: 14px !important;
-            padding-top: 16px !important;
-        }
-        .section-faq .faq-item .faq-answer p {
-            font-size: 12px !important;
-            line-height: 1.6 !important;
-        }
-    }
-</style>
 <!-- ===== FAQ SECTION ===== -->
-<section class="section-faq" style="padding: 60px 0 80px; background: var(--color-body-bg);">
+<section class="section-faq">
     <div class="container">
         <div class="section-header">
             <div></div>
@@ -134,13 +11,15 @@
             <div></div>
         </div>
 
-        <div class="faq-grid">
+        <div class="faq-grid" data-accordion="single">
 
             <!-- FAQ 1 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">What services does GiftAura offer?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-1">
+                    <span class="q">What services does DecorMoments offer?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-1" aria-hidden="true">
                     <p>
                         We offer customised decorations and surprise setups for birthdays, anniversaries, proposals, special occasions and more.
                     </p>
@@ -148,10 +27,12 @@
             </div>
 
             <!-- FAQ 2 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Can I customise the decoration?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-2">
+                    <span class="q">Can I customise the decoration?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-2" aria-hidden="true">
                     <p>
                         Yes. Share your idea, theme or Pinterest reference, and we’ll create a setup based on your preferences and budget.
                     </p>
@@ -159,10 +40,12 @@
             </div>
 
             <!-- FAQ 3 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Do you provide birthday decorations?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-3">
+                    <span class="q">Do you provide birthday decorations?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-3" aria-hidden="true">
                     <p>
                         Yes, we create customized birthday decorations for homes, cafés, rooms, beaches and other venues across Navi Mumbai.
                     </p>
@@ -170,10 +53,12 @@
             </div>
 
             <!-- FAQ 4 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Do you provide anniversary and proposal decorations?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-4">
+                    <span class="q">Do you provide anniversary and proposal decorations?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-4" aria-hidden="true">
                     <p>
                         Yes. We create personalised anniversary and proposal setups designed to make your special moment memorable.
                     </p>
@@ -181,10 +66,12 @@
             </div>
 
             <!-- FAQ 5 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">How early should I book?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-5">
+                    <span class="q">How early should I book?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-5" aria-hidden="true">
                     <p>
                         We recommend booking at least <strong>one week in advance</strong> for better planning, availability and budget-friendly options.
                     </p>
@@ -192,10 +79,12 @@
             </div>
 
             <!-- FAQ 6 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Do you accept last-minute bookings?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-6">
+                    <span class="q">Do you accept last-minute bookings?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-6" aria-hidden="true">
                     <p>
                         Yes, subject to availability. Last-minute bookings may have additional charges due to limited preparation time.
                     </p>
@@ -203,10 +92,12 @@
             </div>
 
             <!-- FAQ 7 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Which areas do you serve?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-7">
+                    <span class="q">Which areas do you serve?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-7" aria-hidden="true">
                     <p>
                         We serve <strong>all across Navi Mumbai</strong>, including Nerul, Seawoods, Kharghar, Vashi, Panvel, Airoli, Ghansoli and nearby areas.
                     </p>
@@ -214,10 +105,12 @@
             </div>
 
             <!-- FAQ 8 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Do you provide personalised gifts and hampers?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-8">
+                    <span class="q">Do you provide personalised gifts and hampers?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-8" aria-hidden="true">
                     <p>
                         Yes. We create customised gift hampers and personalised gifts based on your occasion, preferences and budget.
                     </p>
@@ -225,10 +118,12 @@
             </div>
 
             <!-- FAQ 9 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">Can I book decoration and gifts together?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-9">
+                    <span class="q">Can I book decoration and gifts together?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-9" aria-hidden="true">
                     <p>
                         Yes. You can combine customised decorations, surprise setups and personalised gifts for a complete celebration experience.
                     </p>
@@ -236,10 +131,12 @@
             </div>
 
             <!-- FAQ 10 -->
-            <div class="faq-item" onclick="toggleFaq(this)">
-                <span class="q">How can I book?</span>
-                <span class="plus">+</span>
-                <div class="faq-answer" style="display: none;">
+            <div class="faq-item">
+                <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="home-faq-answer-10">
+                    <span class="q">How can I book?</span>
+                    <span class="plus" aria-hidden="true">+</span>
+                </button>
+                <div class="faq-answer" id="home-faq-answer-10" aria-hidden="true">
                     <p>
                         Share your date, location, occasion, preferred setup and budget with us, and we’ll suggest the most suitable options.
                     </p>
@@ -249,33 +146,5 @@
         </div>
     </div>
 </section>
-
-<!-- ===== FAQ TOGGLE SCRIPT ===== -->
-<script>
-function toggleFaq(element) {
-    const plus = element.querySelector('.plus');
-    const answer = element.querySelector('.faq-answer');
-    const isOpen = element.classList.contains('active');
-
-    // Close other open FAQs (only one open at a time)
-    document.querySelectorAll('.faq-item.active').forEach(el => {
-        if (el !== element) {
-            el.classList.remove('active');
-            el.querySelector('.plus').textContent = '+';
-            el.querySelector('.faq-answer').style.display = 'none';
-        }
-    });
-
-    if (!isOpen) {
-        element.classList.add('active');
-        plus.textContent = '−';
-        answer.style.display = 'block';
-    } else {
-        element.classList.remove('active');
-        plus.textContent = '+';
-        answer.style.display = 'none';
-    }
-}
-</script>
 
 {% endblock %}

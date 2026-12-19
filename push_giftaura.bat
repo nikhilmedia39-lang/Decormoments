@@ -1,11 +1,11 @@
 @echo off
-title GiftAura+ - Simple Auto Push
+title DecorMoments+ - Simple Auto Push
 
 cd /d D:\gap
 
 echo.
 echo ==========================================
-echo     GiftAura+ Auto Push
+echo     DecorMoments+ Auto Push
 echo ==========================================
 echo.
 

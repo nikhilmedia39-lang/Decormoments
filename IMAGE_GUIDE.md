@@ -1,4 +1,4 @@
-# GiftAura Image Guide
+# DecorMoments Image Guide
 
 This guide explains where images live, how the pages connect them, and how to add or replace images later.
 
@@ -131,7 +131,7 @@ The About hero uses `.ga-about-hero`. The page also contains direct image tags f
 The existing event scene connection is:
 
 ```html
-<img src="/static/images/hero-event-scene.webp" alt="Elegant GiftAura celebration setup">
+<img src="/static/images/hero-event-scene.webp" alt="Elegant DecorMoments celebration setup">
 ```
 
 The shared hero styling is in `static/css/about.css`. Check whether the image is being displayed as an HTML image or as a CSS background before changing it. The rule `.ga-hero-visual { display: none; }` can hide an image placed inside `.ga-hero-visual`.

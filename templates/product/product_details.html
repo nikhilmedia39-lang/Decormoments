@@ -1,7 +1,7 @@
 {% extends 'shared/base.html' %}
 
 {% block title %}
-{{ product.name }} — GiftAura+
+{{ product.name }} — DecorMoments+
 {% endblock %}
 
 {% block content %}
@@ -15,7 +15,7 @@
     .product-details-page {
         min-height: calc(100vh - 120px);
         padding: 60px 5%;
-        background: #FBF9F4;
+        background: var(--color-body-bg);
     }
 
     .product-details-container {
@@ -30,11 +30,11 @@
     .product-breadcrumb {
         margin-bottom: 30px;
         font-size: 14px;
-        color: #777;
+        color: var(--color-text-secondary);
     }
 
     .product-breadcrumb a {
-        color: #80652D;
+        color: var(--color-primary-gold-dark);
         text-decoration: none;
         font-weight: 600;
     }
@@ -52,14 +52,14 @@
         grid-template-columns: 1fr 1fr;
         gap: 55px;
 
-        background: white;
+        background: var(--color-white);
 
         padding: 35px;
 
         border-radius: 16px;
 
         box-shadow:
-            0 8px 30px rgba(0, 0, 0, 0.07);
+            var(--shadow-card);
     }
 
     /* =====================================================
@@ -70,7 +70,7 @@
         width: 100%;
         min-height: 500px;
 
-        background: #F6F3EC;
+        background: var(--color-surface-muted);
 
         border-radius: 12px;
 
@@ -91,7 +91,7 @@
     }
 
     .product-no-image {
-        color: #999;
+        color: var(--color-text-secondary);
         font-size: 15px;
     }
 
@@ -120,9 +120,9 @@
 
         border-radius: 20px;
 
-        background: #F4EBDD;
+        background: var(--color-sage);
 
-        color: #80652D;
+        color: var(--color-primary-dark);
 
         font-size: 13px;
 
@@ -136,7 +136,7 @@
     .product-details-info h1 {
         margin: 0 0 18px;
 
-        color: #11231A;
+        color: var(--color-primary-dark);
 
         font-size: 38px;
 
@@ -150,7 +150,7 @@
     .product-details-price {
         margin-bottom: 25px;
 
-        color: #C19B54;
+        color: var(--color-primary-gold-dark);
 
         font-size: 30px;
 
@@ -164,7 +164,7 @@
     .product-description-title {
         margin-bottom: 8px;
 
-        color: #11231A;
+        color: var(--color-primary-dark);
 
         font-size: 16px;
 
@@ -174,7 +174,7 @@
     .product-description {
         margin: 0 0 30px;
 
-        color: #666;
+        color: var(--color-text-secondary);
 
         font-size: 16px;
 
@@ -190,7 +190,7 @@
 
         padding: 18px;
 
-        background: #FBF9F4;
+        background: var(--color-body-bg);
 
         border-radius: 10px;
     }
@@ -208,11 +208,11 @@
     }
 
     .product-meta-label {
-        color: #777;
+        color: var(--color-text-secondary);
     }
 
     .product-meta-value {
-        color: #11231A;
+        color: var(--color-primary-dark);
 
         font-weight: 600;
 
@@ -232,9 +232,9 @@
 
         border-radius: 9px;
 
-        background: #11231A;
+        background: var(--color-primary-dark);
 
-        color: white;
+        color: var(--color-white);
 
         font-size: 15px;
 
@@ -248,7 +248,7 @@
     }
 
     .btn-primary:hover {
-        background: #1C382A;
+        background: var(--color-primary-green);
 
         transform: translateY(-1px);
     }
@@ -417,7 +417,7 @@
                     {% else %}
 
                         A beautiful personalized gift from
-                        GiftAura+, made especially for your
+                        DecorMoments+, made especially for your
                         special moments.
 
                     {% endif %}
@@ -448,7 +448,7 @@
                         </span>
 
                         <span class="product-meta-value">
-                            GiftAura+
+                            DecorMoments+
                         </span>
 
                     </div>
