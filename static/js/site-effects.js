@@ -1,35 +1,6 @@
 (function () {
     "use strict";
 
-    const themeButton = document.querySelector("[data-home-theme-toggle]");
-    const themeStorageKey = "decor-moments-home-theme";
-
-    function updateThemeButton() {
-        const isNight = document.documentElement.dataset.homeTheme === "night";
-        themeButton.setAttribute("aria-pressed", String(isNight));
-        themeButton.setAttribute(
-            "aria-label",
-            isNight ? "Switch to day theme" : "Switch to night theme"
-        );
-        themeButton.title = isNight ? "Switch to day theme" : "Switch to night theme";
-    }
-
-    if (themeButton) {
-        updateThemeButton();
-        themeButton.addEventListener("click", function () {
-            const isNight = document.documentElement.dataset.homeTheme !== "night";
-
-            if (isNight) {
-                document.documentElement.dataset.homeTheme = "night";
-            } else {
-                delete document.documentElement.dataset.homeTheme;
-            }
-
-            window.localStorage.setItem(themeStorageKey, isNight ? "night" : "day");
-            updateThemeButton();
-        });
-    }
-
     const header = document.querySelector(".site-header");
     const menuButton = document.querySelector(".hamburger");
     const nav = document.getElementById("navLinks");
@@ -135,7 +106,7 @@
             item.classList.add("active");
             trigger.setAttribute("aria-expanded", "true");
             answer.setAttribute("aria-hidden", "false");
-            answer.style.maxHeight = answer.scrollHeight + "px";
+            answer.style.maxHeight = "none";
             return;
         }
 
@@ -155,22 +126,106 @@
             setFaqOpen(item, trigger.getAttribute("aria-expanded") !== "true");
         }
 
-        const testimonialControl = event.target.closest("[data-testimonial-scroll]");
-        if (testimonialControl) {
-            const track = document.querySelector(".testimonial-right");
-            if (track) {
-                track.scrollBy({
-                    left: Number(testimonialControl.dataset.testimonialScroll) * track.clientWidth * 0.85,
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-                });
+    });
+
+    function testimonialStep(track) {
+        const card = track.querySelector(".testimonial-card");
+        const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+        return (card ? card.getBoundingClientRect().width : track.clientWidth) + gap;
+    }
+
+    function scrollTestimonials(track, direction) {
+        const step = testimonialStep(track);
+        const currentIndex = Math.round(track.scrollLeft / step);
+        const maxIndex = Math.round((track.scrollWidth - track.clientWidth) / step);
+        const targetIndex = Math.min(Math.max(currentIndex + direction, 0), maxIndex);
+
+        track.scrollTo({
+            left: targetIndex * step,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+        });
+    }
+
+    document.querySelectorAll("[data-testimonial-scroll]").forEach(function (control) {
+        control.addEventListener("click", function () {
+            const layout = control.closest(".testimonial-layout");
+            const track = layout && layout.querySelector(".testimonial-right");
+            if (!track) {
+                return;
             }
-        }
+
+            const direction = Number(control.dataset.testimonialScroll);
+            scrollTestimonials(track, direction);
+        });
     });
 
     window.addEventListener("resize", function () {
         document.querySelectorAll(".faq-item.active .faq-answer").forEach(function (answer) {
             answer.style.maxHeight = answer.scrollHeight + "px";
         });
+    });
+
+    document.querySelectorAll(".testimonial-right").forEach(function (track) {
+        let dragStartX = 0;
+        let dragStartScroll = 0;
+        let isDragging = false;
+
+        track.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                scrollTestimonials(track, event.key === "ArrowRight" ? 1 : -1);
+            }
+        });
+
+        track.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button !== 0) {
+                return;
+            }
+            isDragging = true;
+            dragStartX = event.clientX;
+            dragStartScroll = track.scrollLeft;
+            track.style.scrollBehavior = "auto";
+            track.style.scrollSnapType = "none";
+            track.style.userSelect = "none";
+            track.setPointerCapture(event.pointerId);
+        });
+
+        track.addEventListener("pointermove", function (event) {
+            if (!isDragging) {
+                return;
+            }
+            event.preventDefault();
+            track.scrollLeft = dragStartScroll - (event.clientX - dragStartX);
+        });
+
+        function endDrag(event) {
+            if (!isDragging) {
+                return;
+            }
+            isDragging = false;
+            if (track.hasPointerCapture(event.pointerId)) {
+                track.releasePointerCapture(event.pointerId);
+            }
+
+            const step = testimonialStep(track);
+            const cancelled = event.type === "pointercancel";
+            const distance = cancelled ? 0 : dragStartX - event.clientX;
+            const startIndex = Math.round((cancelled ? track.scrollLeft : dragStartScroll) / step);
+            const threshold = Math.min(70, step * 0.18);
+            const direction = Math.abs(distance) > threshold ? Math.sign(distance) : 0;
+            const maxIndex = Math.round((track.scrollWidth - track.clientWidth) / step);
+            const targetIndex = Math.min(Math.max(startIndex + direction, 0), maxIndex);
+            track.style.scrollBehavior = "";
+            track.style.scrollSnapType = "";
+            track.style.userSelect = "";
+            track.scrollTo({
+                left: targetIndex * step,
+                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+            });
+        }
+
+        track.addEventListener("pointerup", endDrag);
+        track.addEventListener("pointercancel", endDrag);
     });
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -249,7 +304,6 @@
             ".review-grid .review-card, " +
             ".section-dream-gift .dream-form-wrap, " +
             ".ga-trust-card, " +
-            ".testimonial-card, " +
             ".product-grid .product-card, " +
             ".product-details-card"
         );
@@ -275,7 +329,7 @@
         });
     }
 
-    const parallaxTargets = document.querySelectorAll(".ga-home-hero, .hero, .final-cta");
+    const parallaxTargets = document.querySelectorAll(".hero:not(.category-hero), .final-cta");
     if (canHover) {
         parallaxTargets.forEach(function (element) {
             element.classList.add("motion-parallax");

@@ -20,7 +20,7 @@ DecorMoments+ is an end-to-end gift e-commerce platform that bridges the gap bet
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### Frontend Features
 * 🎯 **Hero Section** – Eye-catching landing with call-to-action buttons
@@ -398,7 +398,7 @@ Add/replace images in `static/images/`:
 
 #### 4. **Components**
 Modify any component in `templates/components/` without restarting the server (with `--reload` flag).
-
+# 
 #### 5. **Routes**
 Add new routes in `main.py`:
 ```python
@@ -572,7 +572,7 @@ class ContactForm(BaseModel):
 
 ### Version 1.0.0+ Changes (2026-09-01)
 
-#### ✨ New Features
+####  New Features
 - **Comprehensive README** – Complete project documentation for LLMs
 - **Enhanced Project Structure** – Detailed file organization
 - **API Documentation** – All endpoints documented

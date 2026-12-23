@@ -2,557 +2,549 @@
     DESIGN YOUR DREAM GIFT
     ============================================================ -->
 <style>
-/* ============================================================
+    /* ============================================================
                    7.  DESIGN YOUR DREAM GIFT  (Custom Order)
                    ============================================================ */
-/* ============================================================
+    /* ============================================================
    7. DESIGN YOUR DREAM GIFT
    ============================================================ */
 
-.section-dream-gift {
-    padding: var(--section-spacing);
-    background: var(--color-primary-dark);
-    position: relative;
-    overflow: hidden;
-}
+    .section-dream-gift {
+        padding: 15px;
+        background: var(--color-primary-dark);
+        position: relative;
+        overflow: hidden;
+    }
 
-.section-dream-gift::before,
-.section-dream-gift::after {
-    content: '';
-    position: absolute;
-    width: 260px;
-    height: 260px;
-    background: radial-gradient(
-        circle,
-        rgba(193, 155, 84, 0.04) 0%,
-        transparent 70%
-    );
-    border-radius: 50%;
-    pointer-events: none;
-}
+    .section-dream-gift::before,
+    .section-dream-gift::after {
+        content: '';
+        position: absolute;
+        width: 160px;
+        height: 160px;
+        background: radial-gradient(circle,
+                rgba(193, 155, 84, 0.04) 0%,
+                transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+    }
 
-.section-dream-gift::before {
-    top: -60px;
-    left: -60px;
-}
+    .section-dream-gift::before {
+        top: -60px;
+        left: -60px;
+    }
 
-.section-dream-gift::after {
-    bottom: -60px;
-    right: -60px;
-}
+    .section-dream-gift::after {
+        bottom: -60px;
+        right: -60px;
+    }
 
 
-/* ============================================================
+    /* ============================================================
    MAIN GRID — DESKTOP
    ============================================================ */
 
-.dream-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 50px;
-    align-items: center;
+    .dream-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 50px;
+        align-items: center;
 
-    position: relative;
-    z-index: 2;
+        position: relative;
+        z-index: 2;
 
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-
-/* Prevent content from forcing horizontal overflow */
-.dream-copy,
-.dream-form-wrap {
-    min-width: 0;
-}
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
 
 
-/* ============================================================
+    /* Prevent content from forcing horizontal overflow */
+    .dream-copy,
+    .dream-form-wrap {
+        min-width: 0;
+    }
+
+
+    /* ============================================================
    LEFT CONTENT
    ============================================================ */
 
-.dream-copy .overline {
-    color: var(--color-primary-gold);
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 500;
-}
+    .dream-copy .overline {
+        color: var(--color-primary-gold);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-weight: 500;
+    }
 
-.dream-copy h2 {
-    font-family: var(--font-serif);
-    font-size: 38px;
-    font-weight: 600;
-    color: var(--color-white);
+    .dream-copy h2 {
+        font-family: var(--font-serif);
+        font-size: 38px;
+        font-weight: 600;
+        color: var(--color-white);
 
-    margin: 8px 0 18px;
-    line-height: 1.2;
+        margin: 8px 0 18px;
+        line-height: 1.2;
 
-    overflow-wrap: break-word;
-}
+        overflow-wrap: break-word;
+    }
 
-.dream-copy p {
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 15px;
-    line-height: 1.6;
+    .dream-copy p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 15px;
+        line-height: 1.6;
 
-    max-width: 90%;
-    margin-bottom: 30px;
+        max-width: 90%;
+        margin-bottom: 30px;
 
-    font-weight: 300;
-}
+        font-weight: 300;
+    }
 
 
-/* ============================================================
+    /* ============================================================
    STATS
    ============================================================ */
 
-.dream-stats {
-    display: flex;
-    align-items: flex-start;
-    gap: 40px;
-    flex-wrap: wrap;
-}
-
-.dream-stats .stat {
-    min-width: 0;
-    flex: 1 1 100px;
-}
-
-.dream-stats .stat .number {
-    color: var(--color-primary-gold);
-    font-size: 28px;
-    font-weight: 700;
-
-    display: block;
-    line-height: 1.2;
-
-    overflow-wrap: break-word;
-}
-
-.dream-stats .stat .sub {
-    color: rgba(255, 255, 255, 0.6);
-    font-size: 12px;
-    font-weight: 300;
-
-    display: block;
-    line-height: 1.6;
-}
-
-
-/* ============================================================
-   RIGHT FORM
-   ============================================================ */
-
-.dream-form-wrap {
-    background: var(--color-white);
-    border-radius: var(--radius-occasion);
-    padding: 32px 30px;
-
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-
-    width: 100%;
-    box-sizing: border-box;
-}
-
-.dream-form-wrap h3 {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 600;
-
-    color: var(--color-text-primary);
-    margin-bottom: 4px;
-}
-
-.dream-form-wrap .form-sub {
-    color: var(--color-text-secondary);
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-
-/* ============================================================
-   FORM
-   ============================================================ */
-
-.dream-form {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 15px;
-
-    width: 100%;
-}
-
-.dream-form .full-width {
-    grid-column: span 2;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-}
-
-.form-group label {
-    font-size: 12px;
-    font-weight: 500;
-
-    color: var(--color-text-secondary);
-
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.form-group input,
-.form-group select {
-    background: var(--color-input-bg);
-
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-form);
-
-    padding: 11px 14px;
-
-    font-size: 14px;
-    font-family: var(--font-sans);
-
-    color: var(--color-text-primary);
-
-    outline: none;
-    transition: border 0.3s;
-
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    border-color: var(--color-primary-gold);
-}
-
-.form-group input::placeholder {
-    color: #bbb;
-}
-
-
-/* ============================================================
-   FILE UPLOAD
-   ============================================================ */
-
-.file-upload-wrap {
-    display: flex;
-    align-items: center;
-
-    width: 100%;
-    min-width: 0;
-
-    background: var(--color-input-bg);
-
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-form);
-
-    overflow: hidden;
-}
-
-.file-upload-wrap input[type="text"] {
-    border: none;
-    background: transparent;
-
-    padding: 11px 14px;
-
-    flex: 1;
-    min-width: 0;
-
-    font-size: 14px;
-    font-family: var(--font-sans);
-
-    color: var(--color-text-primary);
-    outline: none;
-}
-
-.file-upload-wrap .upload-btn {
-    background: var(--color-primary-gold);
-    color: var(--color-white);
-
-    border: none;
-
-    padding: 11px 20px;
-
-    font-size: 13px;
-    font-weight: 500;
-
-    cursor: pointer;
-
-    font-family: var(--font-sans);
-
-    transition: background 0.3s;
-
-    white-space: nowrap;
-    flex-shrink: 0;
-}
-
-.file-upload-wrap .upload-btn:hover {
-    background: var(--color-primary-gold-dark);
-}
-
-
-/* ============================================================
-   SUBMIT BUTTON
-   ============================================================ */
-
-.btn-submit {
-    grid-column: span 2;
-
-    background: linear-gradient(
-        to right,
-        var(--color-primary-gold),
-        var(--color-primary-gold-dark)
-    );
-
-    color: var(--color-white);
-
-    border: none;
-
-    padding: 14px;
-
-    border-radius: var(--radius-form);
-
-    font-size: 16px;
-    font-weight: 600;
-    font-family: var(--font-sans);
-
-    cursor: pointer;
-
-    transition: opacity 0.3s, transform 0.2s;
-
-    margin-top: 4px;
-
-    width: 100%;
-}
-
-.btn-submit:hover {
-    opacity: 0.92;
-    transform: translateY(-2px);
-}
-
-.form-micro {
-    grid-column: span 2;
-
-    font-size: 12px;
-
-    color: var(--color-text-secondary);
-
-    text-align: center;
-
-    margin-top: 2px;
-
-    line-height: 1.5;
-}
-
-
-/* ============================================================
-   TABLET
-   ============================================================ */
-
-@media (max-width: 992px) {
-
-    .section-dream-gift {
-        padding: 60px 20px;
-    }
-
-    .dream-grid {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 30px;
-    }
-
-    .dream-copy h2 {
-        font-size: 32px;
-    }
-
-    .dream-copy p {
-        max-width: 100%;
-    }
-
     .dream-stats {
-        gap: 22px;
-    }
-
-    .dream-stats .stat {
-        flex: 1 1 80px;
-    }
-
-    .dream-stats .stat .number {
-        font-size: 24px;
-    }
-
-    .dream-form-wrap {
-        padding: 28px 24px;
-    }
-}
-
-
-/* ============================================================
-   MOBILE
-   ============================================================ */
-
-@media (max-width: 768px) {
-
-    .section-dream-gift {
-        padding: 50px 16px 60px;
-    }
-
-    /* One column */
-    .dream-grid {
-        grid-template-columns: 1fr;
+        display: flex;
+        align-items: flex-start;
         gap: 40px;
-        width: 100%;
-    }
-
-    /* Left content */
-    .dream-copy {
-        width: 100%;
-    }
-
-    .dream-copy .overline {
-        font-size: 11px;
-        letter-spacing: 1.6px;
-    }
-
-    .dream-copy h2 {
-        font-size: 32px;
-        line-height: 1.2;
-
-        margin-top: 8px;
-        margin-bottom: 16px;
-    }
-
-    .dream-copy p {
-        font-size: 14px;
-        line-height: 1.7;
-
-        max-width: 100%;
-        margin-bottom: 25px;
-    }
-
-    /* Stats */
-    .dream-stats {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 15px;
-
-        width: 100%;
+        flex-wrap: wrap;
     }
 
     .dream-stats .stat {
         min-width: 0;
+        flex: 1 1 100px;
     }
 
     .dream-stats .stat .number {
-        font-size: 22px;
-        line-height: 1.25;
-
-        overflow-wrap: anywhere;
+        color: var(--color-primary-gold);
+        font-size: 28px;
+        font-weight: 700;
+        display: block;
+        line-height: 1.2;
+        white-space: nowrap;
     }
 
     .dream-stats .stat .sub {
-        font-size: 11px;
-        line-height: 1.5;
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 12px;
+        font-weight: 300;
+
+        display: block;
+        line-height: 1.6;
     }
 
-    /* Form */
-    .dream-form-wrap {
-        width: 100%;
-        padding: 28px 22px;
 
-        border-radius: 14px;
+    /* ============================================================
+   RIGHT FORM
+   ============================================================ */
+
+    .dream-form-wrap {
+        background: var(--color-white);
+        border-radius: var(--radius-occasion);
+        padding: 32px 30px;
+
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .dream-form-wrap h3 {
-        font-size: 24px;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: 600;
+
+        color: var(--color-text-primary);
+        margin-bottom: 4px;
     }
+
+    .dream-form-wrap .form-sub {
+        color: var(--color-text-secondary);
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+
+    /* ============================================================
+   FORM
+   ============================================================ */
 
     .dream-form {
-        grid-template-columns: 1fr;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         gap: 15px;
+
+        width: 100%;
     }
 
-    .dream-form .full-width,
-    .btn-submit,
-    .form-micro {
-        grid-column: span 1;
+    .dream-form .full-width {
+        grid-column: span 2;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .form-group label {
+        font-size: 12px;
+        font-weight: 500;
+
+        color: var(--color-text-secondary);
+
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
     .form-group input,
     .form-group select {
+        background: var(--color-input-bg);
+
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-form);
+
+        padding: 11px 14px;
+
         font-size: 14px;
-        padding: 11px 12px;
+        font-family: var(--font-sans);
+
+        color: var(--color-text-primary);
+
+        outline: none;
+        transition: border 0.3s;
+
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        border-color: var(--color-primary-gold);
+    }
+
+    .form-group input::placeholder {
+        color: #bbb;
+    }
+
+
+    /* ============================================================
+   FILE UPLOAD
+   ============================================================ */
+
+    .file-upload-wrap {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        min-width: 0;
+
+        background: var(--color-input-bg);
+
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-form);
+
+        overflow: hidden;
+    }
+
+    .file-upload-wrap input[type="text"] {
+        border: none;
+        background: transparent;
+
+        padding: 11px 14px;
+
+        flex: 1;
+        min-width: 0;
+
+        font-size: 14px;
+        font-family: var(--font-sans);
+
+        color: var(--color-text-primary);
+        outline: none;
     }
 
     .file-upload-wrap .upload-btn {
-        padding: 11px 14px;
+        background: var(--color-primary-gold);
+        color: var(--color-white);
+
+        border: none;
+
+        padding: 11px 20px;
+
+        font-size: 13px;
+        font-weight: 500;
+
+        cursor: pointer;
+
+        font-family: var(--font-sans);
+
+        transition: background 0.3s;
+
+        white-space: nowrap;
+        flex-shrink: 0;
     }
-}
+
+    .file-upload-wrap .upload-btn:hover {
+        background: var(--color-primary-gold-dark);
+    }
 
 
-/* ============================================================
+    /* ============================================================
+   SUBMIT BUTTON
+   ============================================================ */
+
+    .btn-submit {
+        grid-column: span 2;
+
+        background: linear-gradient(to right,
+                var(--color-primary-gold),
+                var(--color-primary-gold-dark));
+
+        color: var(--color-white);
+
+        border: none;
+
+        padding: 14px;
+
+        border-radius: var(--radius-form);
+
+        font-size: 16px;
+        font-weight: 600;
+        font-family: var(--font-sans);
+
+        cursor: pointer;
+
+        transition: opacity 0.3s, transform 0.2s;
+
+        margin-top: 4px;
+
+        width: 100%;
+    }
+
+    .btn-submit:hover {
+        opacity: 0.92;
+        transform: translateY(-2px);
+    }
+
+    .form-micro {
+        grid-column: span 2;
+
+        font-size: 12px;
+
+        color: var(--color-text-secondary);
+
+        text-align: center;
+
+        margin-top: 2px;
+
+        line-height: 1.5;
+    }
+
+
+    /* ============================================================
+   TABLET
+   ============================================================ */
+
+    @media (max-width: 992px) {
+
+        .section-dream-gift {
+            padding: 60px 20px;
+        }
+
+        .dream-grid {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px;
+        }
+
+        .dream-copy h2 {
+            font-size: 32px;
+        }
+
+        .dream-copy p {
+            max-width: 100%;
+        }
+
+        .dream-stats {
+            gap: 22px;
+        }
+
+        .dream-stats .stat {
+            flex: 1 1 80px;
+        }
+
+        .dream-stats .stat .number {
+            font-size: 24px;
+        }
+
+        .dream-form-wrap {
+            padding: 28px 24px;
+        }
+    }
+
+
+    /* ============================================================
+   MOBILE
+   ============================================================ */
+
+    @media (max-width: 768px) {
+
+        .section-dream-gift {
+            padding: 50px 16px 60px;
+        }
+
+        /* One column */
+        .dream-grid {
+            grid-template-columns: 1fr;
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* Left content */
+        .dream-copy {
+            width: 100%;
+        }
+
+        .dream-copy .overline {
+            font-size: 11px;
+            letter-spacing: 1.6px;
+        }
+
+        .dream-copy h2 {
+            font-size: 32px;
+            line-height: 1.2;
+
+            margin-top: 8px;
+            margin-bottom: 16px;
+        }
+
+        .dream-copy p {
+            font-size: 14px;
+            line-height: 1.7;
+
+            max-width: 100%;
+            margin-bottom: 25px;
+        }
+
+        /* Stats - Mobile */
+        .dream-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.4fr;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .dream-stats .stat {
+            min-width: 0;
+        }
+
+        .dream-stats .stat .number {
+            font-size: clamp(17px, 4vw, 22px);
+            line-height: 1.25;
+            white-space: nowrap;
+        }
+
+        .dream-stats .stat .sub {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* Form */
+        .dream-form-wrap {
+            width: 100%;
+            padding: 28px 22px;
+
+            border-radius: 14px;
+        }
+
+        .dream-form-wrap h3 {
+            font-size: 24px;
+        }
+
+        .dream-form {
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .dream-form .full-width,
+        .btn-submit,
+        .form-micro {
+            grid-column: span 1;
+        }
+
+        .form-group input,
+        .form-group select {
+            font-size: 14px;
+            padding: 11px 12px;
+        }
+
+        .file-upload-wrap .upload-btn {
+            padding: 11px 14px;
+        }
+    }
+
+
+    /* ============================================================
    SMALL MOBILE
    ============================================================ */
 
-@media (max-width: 480px) {
+    @media (max-width: 480px) {
 
-    .section-dream-gift {
-        padding: 40px 14px 50px;
+        .section-dream-gift {
+            padding: 40px 14px 50px;
+        }
+
+        .dream-grid {
+            gap: 32px;
+        }
+
+        .dream-copy h2 {
+            font-size: 29px;
+        }
+
+        .dream-copy p {
+            font-size: 13.5px;
+        }
+
+        .dream-stats {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .dream-stats .stat .number {
+                font-size: clamp(15px, 4vw, 19px);
+            }
+        }
+
+        .dream-stats .stat .sub {
+            font-size: 10px;
+        }
+
+        .dream-form-wrap {
+            padding: 25px 18px;
+        }
+
+        .dream-form-wrap h3 {
+            font-size: 22px;
+        }
+
+        .file-upload-wrap .upload-btn {
+            padding: 10px 12px;
+            font-size: 12px;
+        }
     }
-
-    .dream-grid {
-        gap: 32px;
-    }
-
-    .dream-copy h2 {
-        font-size: 29px;
-    }
-
-    .dream-copy p {
-        font-size: 13.5px;
-    }
-
-    .dream-stats {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .dream-stats .stat .number {
-        font-size: 19px;
-    }
-
-    .dream-stats .stat .sub {
-        font-size: 10px;
-    }
-
-    .dream-form-wrap {
-        padding: 25px 18px;
-    }
-
-    .dream-form-wrap h3 {
-        font-size: 22px;
-    }
-
-    .file-upload-wrap .upload-btn {
-        padding: 10px 12px;
-        font-size: 12px;
-    }
-}
-
-
 </style>
 <section class="section-dream-gift">
     <div class="dream-grid container">
 
         <!-- Left Copy -->
         <div class="dream-copy">
-            <div class="overline">✦ Plan Your Dream Celebration</div>
+            <div class="overline"> Plan Your Dream Celebration</div>
 
             <h2>Let's Create Your Celebration</h2>
 
@@ -590,12 +582,12 @@
             <form class="dream-form" id="dreamGiftForm" novalidate>
                 <div class="form-group">
                     <label for="dream-full-name">Full Name</label>
-                    <input type="text" id="dream-full-name" name="full_name" placeholder="e.g. Sarah Johnson" required>
+                    <input type="text" id="dream-full-name" name="full_name" placeholder="e.g. Rahul Sharma" required>
                 </div>
 
                 <div class="form-group">
                     <label for="dream-email">Email Address</label>
-                    <input type="email" id="dream-email" name="email" placeholder="sarah@example.com" required>
+                    <input type="email" id="dream-email" name="email" placeholder="rahul@example.com" required>
                 </div>
 
                 <div class="form-group full-width">
@@ -627,7 +619,7 @@
                 </div>
 
                 <button type="submit" class="btn-submit" id="dream-submit-btn">
-                    ✨ Plan My Celebration
+                    Plan My Celebration
                 </button>
 
                 <div class="form-micro" id="dream-form-message" aria-live="polite">
@@ -639,7 +631,7 @@
 </section>
 
 <script>
-    (function() {
+    (function () {
         // ---------- CONFIG ----------
         const APPS_SCRIPT_URL =
             "https://script.google.com/macros/s/AKfycbztSjWWv57guQ1kMZLBdDe1FMDe5ksYIDAZGXWmG5bbJ2VVgzSUsdCWDsm7BPWixko8/exec";
@@ -657,11 +649,11 @@
         const messageEl = document.getElementById("dream-form-message");
 
         // ---------- FILE INPUT HANDLER ----------
-        uploadBtn.addEventListener("click", function() {
+        uploadBtn.addEventListener("click", function () {
             fileInput.click();
         });
 
-        fileInput.addEventListener("change", function() {
+        fileInput.addEventListener("change", function () {
             fileNameDisplay.value = this.files.length ? this.files[0].name : "No file chosen";
         });
 
@@ -676,7 +668,7 @@
         }
 
         // ---------- FORM SUBMIT ----------
-        form.addEventListener("submit", async function(e) {
+        form.addEventListener("submit", async function (e) {
             e.preventDefault();
 
             // Disable button and show loading
@@ -741,7 +733,7 @@
                 messageEl.dataset.state = "error";
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = "✨ Submit Your Dream Gift";
+                submitBtn.innerHTML = " Submit Your Dream Gift";
             }
         });
 

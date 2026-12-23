@@ -22,7 +22,7 @@ DecorMoments+ is an end-to-end gift e-commerce platform that bridges the gap bet
 
 ---
 
-## ✨ Key Features
+##  Key Features
 
 ### Frontend Features
 * 🎯 **Hero Section** – Eye-catching landing with call-to-action buttons
@@ -587,7 +587,7 @@ If you have any questions or suggestions, feel free to open an issue or submit a
 
 ---
 
-## ✨ Features
+##  Features
 
 - **Hero Section** – Engaging headline, call‑to‑action buttons, and a trust bar highlighting key benefits.
 - **Best Sellers Carousel** – Showcases top products with “bestseller” badges, wishlist icons, and quick‑view hover actions.
@@ -765,4 +765,4 @@ This project is licensed under the MIT License – see the [LICENSE](LICENSE) fi
 
 ---
 
-**DecorMoments** – *Every Gift Becomes A Beautiful Memory* ✦
+**DecorMoments** – *Every Gift Becomes A Beautiful Memory* 

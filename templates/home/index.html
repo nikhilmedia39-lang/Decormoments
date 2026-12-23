@@ -2,14 +2,6 @@
 
 {% block title %}DecorMoments — Every Gift Becomes A Beautiful Memory{% endblock %}
 
-{% block extra_head %}
-<script>
-    if (localStorage.getItem('decor-moments-home-theme') === 'night') {
-        document.documentElement.dataset.homeTheme = 'night';
-    }
-</script>
-{% endblock %}
-
 {% block content %}
     <!-- ===== HERO ===== -->
     {% include 'components/hero.html' %}
