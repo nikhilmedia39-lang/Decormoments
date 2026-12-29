@@ -2,8 +2,202 @@
                          FOOTER
      ============================================================ -->
 <style>
+    /* ============================================================
 
+/* ============================================================
+   STAY CONNECTED — COMPLETE RESPONSIVE FOOTER CSS
+   ============================================================ */
 
+    /* Contact container */
+
+    .site-footer .footer-contact-list {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 24px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Contact rows */
+
+    .site-footer .footer-contact-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        width: 100%;
+        min-width: 0;
+
+        color: rgba(255, 253, 249, 0.92);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.6;
+        text-decoration: none;
+    }
+
+    /* SVG icons */
+
+    .site-footer .footer-contact-item>svg {
+        flex: 0 0 23px;
+        width: 23px;
+        height: 23px;
+        color: var(--color-primary-gold);
+
+        transition:
+            transform 0.25s ease,
+            color 0.25s ease;
+    }
+
+    /* ============================================================
+   EMAIL — LARGE AND SINGLE LINE
+   ============================================================ */
+
+    .site-footer .footer-contact-item[href^="mailto:"] {
+        white-space: nowrap;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.4px;
+    }
+
+    .site-footer .footer-contact-item[href^="mailto:"] span {
+        font-size: inherit;
+        white-space: nowrap;
+    }
+
+    /* ============================================================
+   PHONE NUMBERS
+   ============================================================ */
+
+    .site-footer .footer-phone-numbers {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .site-footer .footer-phone-numbers a {
+        display: block;
+        white-space: nowrap;
+
+        color: rgba(255, 253, 249, 0.92);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.6;
+        text-decoration: none;
+
+        transition: color 0.25s ease;
+    }
+
+    /* ============================================================
+   LOCATION
+   ============================================================ */
+
+    .site-footer .footer-service-area {
+        margin: 0;
+        white-space: nowrap;
+
+        color: rgba(255, 253, 249, 0.92);
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    /* ============================================================
+   HOVER EFFECTS
+   ============================================================ */
+
+    .site-footer .footer-contact-item:hover>svg {
+        transform: translateY(-2px);
+        color: #D8BC83;
+    }
+
+    .site-footer .footer-contact-item:hover,
+    .site-footer .footer-contact-item a:hover {
+        color: var(--color-primary-gold);
+    }
+
+    /* ============================================================
+   TABLET RESPONSIVENESS
+   ============================================================ */
+
+    @media (max-width: 1024px) {
+
+        .site-footer .footer-contact-list {
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .site-footer .footer-contact-item {
+            gap: 10px;
+        }
+
+        .site-footer .footer-contact-item[href^="mailto:"] {
+            font-size: 16px;
+        }
+
+        .site-footer .footer-phone-numbers a,
+        .site-footer .footer-service-area {
+            font-size: 15px;
+        }
+
+    }
+
+    /* ============================================================
+   MOBILE RESPONSIVENESS
+   ============================================================ */
+
+    @media (max-width: 600px) {
+
+        .site-footer .footer-contact-list {
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .site-footer .footer-contact-item {
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .site-footer .footer-contact-item>svg {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Email remains on one line */
+
+        .site-footer .footer-contact-item[href^="mailto:"] {
+            font-size: clamp(11px, 3.6vw, 16px);
+            letter-spacing: -0.5px;
+        }
+
+        .site-footer .footer-phone-numbers a {
+            font-size: 14px;
+        }
+
+        .site-footer .footer-service-area {
+            font-size: 14px;
+        }
+
+    }
+
+    /* ============================================================
+   EXTRA SMALL MOBILE SCREENS
+   ============================================================ */
+
+    @media (max-width: 380px) {
+
+        .site-footer .footer-contact-item[href^="mailto:"] {
+            font-size: 11px;
+            letter-spacing: -0.6px;
+        }
+
+        .site-footer .footer-contact-item {
+            gap: 8px;
+        }
+
+    }
 </style>
 <footer class="site-footer">
 
@@ -104,6 +298,7 @@
 
 
 
+
         <!-- ====================================================
      COL 4: STAY CONNECTED
      ==================================================== -->
@@ -112,17 +307,77 @@
 
             <h4>Stay Connected</h4>
 
-            <p class="footer-contact-info">
-                ✉ team.DecorMoments@gmail.com
-            </p>
-            ☎ +918169351350, +918104704802
-            </p>
+            <div class="footer-contact-list">
 
-            <p class="footer-service-area">
-                📍 Navi Mumbai Service
-            </p>
+                <!-- EMAIL -->
+                <a href="mailto:decormoments.official@gmail.com" class="footer-contact-item">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+
+                    </svg>
+
+                    <span>decormoments.official@gmail.com</span>
+
+                </a>
+
+                <!-- PHONE -->
+                <div class="footer-contact-item">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                19.79 19.79 0 0 1-8.63-3.07
+                19.5 19.5 0 0 1-6-6
+                19.79 19.79 0 0 1-3.07-8.67
+                A2 2 0 0 1 4.11 2h3
+                a2 2 0 0 1 2 1.72
+                c.12.96.35 1.9.69 2.79
+                a2 2 0 0 1-.45 2.11L8.08 9.91
+                a16 16 0 0 0 6 6l1.27-1.27
+                a2 2 0 0 1 2.11-.45
+                c.89.34 1.83.57 2.79.69
+                A2 2 0 0 1 22 16.92z" />
+
+                    </svg>
+
+                    <div class="footer-phone-numbers">
+
+                        <a href="tel:+918169351350">
+                            +91 81693 51350
+                        </a>
+
+                        <a href="tel:+918104704802">
+                            +91 81047 04802
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- LOCATION -->
+                <div class="footer-contact-item footer-service-area">
+
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+
+                    </svg>
+
+                    <span>Navi Mumbai Service</span>
+
+                </div>
+
+            </div>
 
         </div>
+
 
 
         <!-- ========================================================

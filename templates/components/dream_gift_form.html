@@ -538,6 +538,250 @@
             font-size: 12px;
         }
     }
+
+
+    /* ============================================================
+   DREAM GIFT SECTION — FINAL RESPONSIVE LAYOUT
+   ============================================================ */
+
+    /* Main section */
+
+    .section-dream-gift {
+        box-sizing: border-box;
+        padding: 55px clamp(24px, 5vw, 85px);
+        overflow: hidden;
+    }
+
+    /* Desktop grid */
+
+    .section-dream-gift .dream-grid {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(480px, 560px);
+
+        align-items: center;
+
+        column-gap: clamp(65px, 6vw, 105px);
+
+        width: 100%;
+        max-width: 1380px;
+
+        margin: 0 auto;
+    }
+
+    /* Left content */
+
+    .section-dream-gift .dream-copy {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .section-dream-gift .dream-copy p {
+        max-width: 520px;
+    }
+
+    /* ============================================================
+   STATISTICS — PREVENT OVERLAPPING
+   ============================================================ */
+
+    .section-dream-gift .dream-stats {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+
+        gap: clamp(14px, 2vw, 28px);
+
+        width: 100%;
+        min-width: 0;
+    }
+
+    .section-dream-gift .dream-stats .stat {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .section-dream-gift .dream-stats .stat .number {
+        font-size: clamp(18px, 1.8vw, 26px);
+        line-height: 1.3;
+        white-space: normal;
+        overflow-wrap: normal;
+    }
+
+    .section-dream-gift .dream-stats .stat .sub {
+        font-size: 12px;
+    }
+
+    /* Keep the service area readable */
+
+    .section-dream-gift .dream-stats .stat:last-child .number {
+        font-size: clamp(17px, 1.65vw, 24px);
+    }
+
+    /* ============================================================
+   RIGHT FORM — POSITION AND SPACING
+   ============================================================ */
+
+    .section-dream-gift .dream-form-wrap {
+        width: 100%;
+        max-width: 560px;
+        min-width: 0;
+
+        box-sizing: border-box;
+
+        justify-self: end;
+
+        margin: 0;
+    }
+
+    /* ============================================================
+   LAPTOP / TABLET
+   ============================================================ */
+
+    @media (max-width: 1100px) {
+
+        .section-dream-gift {
+            padding: 50px 32px;
+        }
+
+        .section-dream-gift .dream-grid {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(400px, 480px);
+
+            column-gap: 45px;
+        }
+
+        .section-dream-gift .dream-copy h2 {
+            font-size: 32px;
+        }
+
+        .section-dream-gift .dream-stats {
+            gap: 12px;
+        }
+
+        .section-dream-gift .dream-stats .stat .number {
+            font-size: clamp(17px, 2vw, 22px);
+        }
+
+    }
+
+    /* ============================================================
+   TABLET PORTRAIT / SMALLER SCREENS
+   ============================================================ */
+
+    @media (max-width: 900px) {
+
+        .section-dream-gift {
+            padding: 45px 28px;
+        }
+
+        .section-dream-gift .dream-grid {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 38px;
+
+            max-width: 650px;
+        }
+
+        .section-dream-gift .dream-copy {
+            width: 100%;
+        }
+
+        .section-dream-gift .dream-copy p {
+            max-width: 100%;
+        }
+
+        .section-dream-gift .dream-form-wrap {
+            width: 100%;
+            max-width: 650px;
+
+            justify-self: center;
+        }
+
+        .section-dream-gift .dream-stats {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+    }
+
+    /* ============================================================
+   MOBILE
+   ============================================================ */
+
+    @media (max-width: 600px) {
+
+        .section-dream-gift {
+            padding: 40px 20px 50px;
+        }
+
+        .section-dream-gift .dream-grid {
+            gap: 30px;
+            width: 100%;
+        }
+
+        .section-dream-gift .dream-copy h2 {
+            font-size: 29px;
+        }
+
+        .section-dream-gift .dream-copy p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .section-dream-gift .dream-stats {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
+
+            gap: 10px;
+        }
+
+        .section-dream-gift .dream-stats .stat .number {
+            font-size: clamp(15px, 4vw, 19px);
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .section-dream-gift .dream-stats .stat .sub {
+            font-size: 10px;
+        }
+
+        .section-dream-gift .dream-form-wrap {
+            width: 100%;
+            max-width: 100%;
+            padding: 25px 18px;
+        }
+
+    }
+
+    /* ============================================================
+   EXTRA SMALL PHONES
+   ============================================================ */
+
+    @media (max-width: 380px) {
+
+        .section-dream-gift {
+            padding-left: 15px;
+            padding-right: 15px;
+        }
+
+        .section-dream-gift .dream-grid {
+            gap: 26px;
+        }
+
+        .section-dream-gift .dream-stats {
+            gap: 7px;
+        }
+
+        .section-dream-gift .dream-stats .stat .number {
+            font-size: 15px;
+        }
+
+        .section-dream-gift .dream-form-wrap {
+            padding: 22px 15px;
+        }
+
+    }
 </style>
 <section class="section-dream-gift">
     <div class="dream-grid container">
