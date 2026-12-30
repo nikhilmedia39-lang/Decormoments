@@ -681,6 +681,22 @@
             var(--img-hero-event-scene);
     }
 
+    .home-page .ga-home-hero {
+
+        background-image:
+            linear-gradient(180deg,
+                rgba(247, 245, 239, .92) 0%,
+                rgba(247, 245, 239, .86) 38%,
+                rgba(247, 245, 239, .62) 52%,
+                rgba(247, 245, 239, .26) 66%,
+                rgba(247, 245, 239, .05) 78%,
+                rgba(247, 245, 239, 0) 100%),
+            var(--hero-mobile-image);
+
+        background-position:
+            82% center;
+    }
+
 
     .ga-about-hero .ga-hero-copy,
     .ga-home-hero .ga-hero-copy {
@@ -7008,8 +7024,10 @@ body.category-detail-page .section-faq .faq-item.active .faq-answer {
     line-height: 1.75;
 }
 
-.home-page .ga-home-hero {
-    background-position: center;
+@media (min-width: 701px) {
+    .home-page .ga-home-hero {
+        background-position: center;
+    }
 }
 
 @media (max-width: 768px) {
