@@ -133,21 +133,22 @@
         margin-top: auto;
     }
 
+    /* PROFILE IMAGE (replaces the letter avatar) */
+
     .testimonial-card .customer-avatar {
         width: 43px;
         height: 43px;
         min-width: 43px;
 
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        display: block;
 
         border-radius: 50%;
-        background: #eee0c5;
-        color: #73572d;
+        object-fit: cover;
+        object-position: center;
 
-        font-size: 17px;
-        font-weight: 600;
+        background: #eee0c5;
+        /* fallback if image is missing */
+        border: 1px solid #e9e4d9;
     }
 
     .testimonial-card .customer-details {
@@ -333,7 +334,8 @@
                     college memories. Our budget was tight, but they made it look premium."
                 </p>
                 <div class="customer">
-                    <span class="customer-avatar" aria-hidden="true">A</span>
+                    <img class="customer-avatar" src="static\images\testimonials\ananya-vashi.jpg" alt="" loading="lazy"
+                        decoding="async">
                     <div class="customer-details">
                         <span class="name">— Ananya &amp; Group, Vashi</span>
                         <span class="customer-label">DecorMoments Customer</span>
@@ -353,7 +355,8 @@
                     polaroid stand. The other hostel wings were so jealous!"
                 </p>
                 <div class="customer">
-                    <span class="customer-avatar" aria-hidden="true">P</span>
+                    <img class="customer-avatar" src="static\images\testimonials\vivek-nerul.jpg" alt="" loading="lazy"
+                        decoding="async">
                     <div class="customer-details">
                         <span class="name">— Priya S., Nerul</span>
                         <span class="customer-label">DecorMoments Customer</span>
@@ -373,7 +376,8 @@
                     They gave us the same energy as a big gala. We felt so celebrated!"
                 </p>
                 <div class="customer">
-                    <span class="customer-avatar" aria-hidden="true">K</span>
+                    <img class="customer-avatar" src="static\images\testimonials\kiran-belapur.jpg" alt=""
+                        loading="lazy" decoding="async">
                     <div class="customer-details">
                         <span class="name">— Kiran &amp; Study Group, Belapur</span>
                         <span class="customer-label">DecorMoments Customer</span>
@@ -393,7 +397,8 @@
                     candle decor for under ₹5000. It was intimate, elegant, and exactly what we dreamed of."
                 </p>
                 <div class="customer">
-                    <span class="customer-avatar" aria-hidden="true">R</span>
+                    <img class="customer-avatar" src="static\images\testimonials\riya-kharghar.jpg" alt=""
+                        loading="lazy" decoding="async">
                     <div class="customer-details">
                         <span class="name">— Riya &amp; Dhruv, Kharghar</span>
                         <span class="customer-label">DecorMoments Customer</span>
