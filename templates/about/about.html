@@ -3,7 +3,524 @@
 {% block title %}About Us — DecorMoments{% endblock %}
 
 {% block content %}
+<style>
+    /* ============================================================
+   DECORMOMENTS - FOUNDER EDITORIAL POSTER
+   PC: CURVED PHOTO EDGE + FULL SECTION COVERAGE
+   MOBILE: NO CURVE + 100% FULL PHOTO VISIBLE
+============================================================ */
 
+    .ga-founder-editorial {
+        --founder-cream: #f3f0e8;
+        --founder-dark: #263c32;
+        --founder-gold: #b99b60;
+        --founder-text: #5f584f;
+
+        position: relative;
+        isolation: isolate;
+
+        width: min(1060px, calc(100% - 40px));
+
+        min-height: 430px;
+
+        margin: 40px auto 48px;
+
+        display: grid;
+        grid-template-columns: 55% 45%;
+        align-items: stretch;
+
+        background: var(--founder-cream);
+
+        border: 1px solid rgba(185, 155, 96, 0.22);
+        border-radius: 14px;
+
+        overflow: hidden;
+
+        box-shadow: 0 14px 36px rgba(38, 60, 50, 0.05);
+
+        animation: founderFadeUp 0.7s ease both;
+    }
+
+
+    /* ============================================================
+   LEFT TEXT PANEL
+============================================================ */
+
+    .ga-founder-content {
+        position: relative;
+        z-index: 2;
+
+        min-width: 0;
+        height: 100%;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+
+        padding: 34px 32px 34px 44px;
+
+        background: var(--founder-cream);
+        text-align: left;
+    }
+
+
+    /* Eyebrow */
+    .ga-founder-eyebrow {
+        display: block;
+
+        margin-bottom: 8px;
+
+        color: #777066;
+
+        font-size: 10px;
+        font-weight: 600;
+
+        letter-spacing: 2.8px;
+        text-transform: uppercase;
+    }
+
+
+    /* Brand */
+    .ga-founder-brand {
+        margin: 0;
+
+        color: #806d61;
+
+        font-family: 'Cormorant Garamond', Georgia, serif;
+
+        font-size: 44px;
+        font-weight: 500;
+
+        line-height: 0.9;
+        letter-spacing: 2px;
+    }
+
+    .ga-founder-brand span {
+        display: block;
+
+        margin-top: 3px;
+
+        color: var(--founder-dark);
+
+        font-size: 0.66em;
+        letter-spacing: 4px;
+    }
+
+
+    /* Founder introduction */
+    .ga-founder-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        margin-top: 4px;
+        margin-bottom: 10px;
+    }
+
+    .ga-founder-intro-script {
+        color: #8d796a;
+
+        font-family: 'Great Vibes', cursive;
+
+        font-size: 27px;
+        line-height: 1.15;
+    }
+
+    .ga-founder-intro h3 {
+        margin: 2px 0 0;
+
+        color: var(--founder-dark);
+
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+
+    /* Story paragraphs */
+    .ga-founder-description {
+        width: 100%;
+        max-width: 455px;
+
+        margin: 0;
+
+        color: var(--founder-text);
+
+        font-size: 12.5px;
+        font-weight: 400;
+
+        line-height: 1.62;
+        letter-spacing: 0.05px;
+    }
+
+
+    /* Second divider */
+    .ga-founder-divider-small {
+        width: 44px;
+        height: 1px;
+
+        margin: 13px 0;
+
+        background: rgba(185, 155, 96, 0.55);
+    }
+
+
+    /* Closing story */
+    .ga-founder-description-second {
+        max-width: 430px;
+    }
+
+
+    /* Handwritten closing */
+    .ga-founder-closing {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        margin-top: 13px;
+
+        color: #9a8269;
+
+        font-family: 'Great Vibes', cursive;
+
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .ga-founder-closing-heart {
+        color: var(--founder-gold);
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+
+    /* ============================================================
+   RIGHT PHOTO PANEL - CURVED ON PC + FULL COVERAGE
+============================================================ */
+
+    .ga-founder-visual {
+        position: relative;
+
+        min-width: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 430px;
+
+        overflow: hidden;
+
+        background: #e7dfd2;
+
+        /*
+       Curved left edge on PC/Tablet (same editorial curve)
+    */
+        clip-path: ellipse(100% 125% at 100% 50%);
+    }
+
+
+    /* Photograph */
+    .ga-founder-visual img {
+        display: block;
+
+        width: 100%;
+        height: 100%;
+        min-height: 430px;
+
+        object-fit: cover;
+        object-position: center 28%;
+
+        transition: transform 0.6s ease;
+    }
+
+
+    /* Hover effect */
+    .ga-founder-editorial:hover .ga-founder-visual img {
+        transform: scale(1.025);
+    }
+
+
+    /* Photo caption */
+    .ga-founder-photo-caption {
+        position: absolute;
+
+        right: 18px;
+        bottom: 15px;
+
+        z-index: 3;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+
+        gap: 3px;
+
+        color: rgba(255, 255, 255, 0.96);
+
+        font-size: 8px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+
+
+    /* ============================================================
+   TABLET - COMPACT LANDSCAPE LAYOUT WITH CURVE
+============================================================ */
+
+    @media (min-width: 601px) and (max-width: 900px) {
+
+        .ga-founder-editorial {
+            width: calc(100% - 32px);
+            min-height: 380px;
+            grid-template-columns: 54% 46%;
+        }
+
+        .ga-founder-content {
+            padding: 24px 20px 24px 28px;
+        }
+
+        .ga-founder-brand {
+            font-size: 38px;
+        }
+
+        .ga-founder-intro-script {
+            font-size: 24px;
+        }
+
+        .ga-founder-description {
+            font-size: 11.5px;
+            line-height: 1.55;
+        }
+
+        .ga-founder-closing {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+
+        .ga-founder-divider-small {
+            margin: 10px 0;
+        }
+
+        .ga-founder-visual,
+        .ga-founder-visual img {
+            min-height: 380px;
+        }
+
+        .ga-founder-visual img {
+            object-position: center 26%;
+        }
+
+    }
+
+
+    /* ============================================================
+   MOBILE - FULL IMAGE VISIBLE (NO CURVE CLIPPING)
+============================================================ */
+
+    @media (max-width: 600px) {
+
+        .ga-founder-editorial {
+            width: calc(100% - 28px);
+
+            min-height: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            margin: 25px auto 35px;
+
+            border-radius: 14px;
+
+            overflow: hidden;
+        }
+
+
+        /* Text panel */
+        .ga-founder-content {
+            width: 100%;
+            height: auto;
+
+            padding: 24px 22px 26px;
+        }
+
+
+        .ga-founder-eyebrow {
+            font-size: 9px;
+            letter-spacing: 2.3px;
+        }
+
+
+        .ga-founder-brand {
+            font-size: 42px;
+        }
+
+
+        .ga-founder-intro {
+            margin-bottom: 10px;
+        }
+
+
+        .ga-founder-intro-script {
+            font-size: 26px;
+        }
+
+
+        .ga-founder-intro h3 {
+            font-size: 13px;
+        }
+
+
+        .ga-founder-description {
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+
+        .ga-founder-divider-small {
+            margin: 12px 0;
+        }
+
+
+        .ga-founder-closing {
+            margin-top: 14px;
+            font-size: 23px;
+        }
+
+
+        /* Photo container - Removes curve and shows 100% of photo */
+        .ga-founder-visual {
+            width: 100%;
+            height: auto;
+            min-height: 0;
+
+            aspect-ratio: 1 / 1;
+
+            flex: none;
+
+            /* Remove PC curve on mobile so full image is visible */
+            clip-path: none;
+
+            border-top: 1px solid rgba(185, 155, 96, 0.20);
+        }
+
+
+        /* 1:1 container matches 940x940 image -> 100% visible */
+        .ga-founder-visual img {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+
+            object-fit: contain;
+            object-position: center center;
+        }
+
+
+        .ga-founder-photo-caption {
+            right: 14px;
+            bottom: 12px;
+        }
+
+    }
+
+
+    /* ============================================================
+   EXTRA SMALL PHONES
+============================================================ */
+
+    @media (max-width: 380px) {
+
+        .ga-founder-editorial {
+            width: calc(100% - 22px);
+        }
+
+        .ga-founder-content {
+            padding: 20px 18px 22px;
+        }
+
+        .ga-founder-brand {
+            font-size: 38px;
+        }
+
+        .ga-founder-description {
+            font-size: 12px;
+        }
+
+        .ga-founder-visual {
+            aspect-ratio: 1 / 1;
+        }
+
+    }
+
+
+    /* ============================================================
+   ACCESSIBILITY
+============================================================ */
+
+    @keyframes founderFadeUp {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        .ga-founder-editorial {
+            animation: none;
+        }
+
+        .ga-founder-visual img {
+            transition: none;
+        }
+
+    }
+
+
+    /* ============================================================
+   BIGGER QUOTATION MARKS — PC / TABLET / PHONE
+============================================================ */
+
+    /* PC / Desktop (default) */
+    .ga-founder-description-second .ga-founder-quote {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-size: 2em;
+        font-weight: 500;
+        line-height: 0;
+        vertical-align: -0.12em;
+        display: inline;
+        margin: 0 0.02em;
+    }
+
+    /* Tablet (601px – 900px) */
+    @media (min-width: 601px) and (max-width: 900px) {
+        .ga-founder-description-second .ga-founder-quote {
+            font-size: 2.05em;
+            vertical-align: -0.10em;
+        }
+    }
+
+    /* Mobile (max-width: 600px) */
+    @media (max-width: 600px) {
+        .ga-founder-description-second .ga-founder-quote {
+            font-size: 2.1em;
+            vertical-align: -0.12em;
+        }
+    }
+
+    /* Extra small phones (max-width: 380px) */
+    @media (max-width: 380px) {
+        .ga-founder-description-second .ga-founder-quote {
+            font-size: 2.05em;
+            vertical-align: -0.10em;
+        }
+    }
+</style>
 <!-- =========================================================
      ABOUT HERO
 ========================================================= -->
@@ -36,7 +553,8 @@
             Made With Love, Crafted For You.
         </p>
 
-        <a href="/contact" class="ga-btn">
+        <a href="https://wa.me/918169351350?text=Hi%20DecorMoments%2C%20I%20would%20like%20to%20enquire%20about%20your%20decoration%20services."
+            class="ga-btn">
             Start Planning
             <span>→</span>
         </a>
@@ -49,6 +567,74 @@
 
 </section>
 
+
+<!-- =========================================================
+     FOUNDERS
+========================================================= -->
+
+<!-- =========================================================
+     DECORMOMENTS - EDITORIAL FOUNDER PROFILE
+========================================================= -->
+
+<section class="ga-founder-editorial" aria-labelledby="ga-founder-name">
+
+    <!-- LEFT: EDITORIAL STORY PANEL -->
+    <div class="ga-founder-content">
+
+        <span class="ga-founder-eyebrow">
+            THE FACE BEHIND
+        </span>
+
+        <h2 class="ga-founder-brand">
+            DECOR<span>MOMENTS</span>
+        </h2>
+
+        <div class="ga-founder-intro">
+            <span class="ga-founder-intro-script">Vidhi Bagde</span>
+
+            <h3 id="ga-founder-name">
+                Founder, DecorMoments.
+            </h3>
+        </div>
+
+        <p class="ga-founder-description">
+            What began as a love for meaningful moments grew into a vision to create celebrations that feel personal,
+            beautiful, and full of memories. Today, Vidhi brings that vision to life through thoughtful details and
+            heartfelt celebrations.
+        </p>
+        <br>
+
+
+
+        <p class="ga-founder-description ga-founder-description-second">
+            <span class="ga-founder-quote">&ldquo;</span>Every celebration should feel personal, beautiful, and full of
+            meaning.<span class="ga-founder-quote">&rdquo;</span>
+        </p>
+
+        <div class="ga-founder-closing">
+            <span>
+                Let's create something<br>
+                beautiful together.
+            </span>
+            <span class="ga-founder-closing-heart">♡</span>
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT: FOUNDER PHOTOGRAPH -->
+    <div class="ga-founder-visual">
+
+        <img src="/static/images/vidhi.webp" alt="Vidhi Bagde, founder of DecorMoments" width="940" height="940"
+            loading="lazy" decoding="async">
+
+        <div class="ga-founder-photo-caption">
+
+        </div>
+
+    </div>
+
+</section>
 
 
 
@@ -265,7 +851,8 @@
             a beautiful experience you'll remember forever.
         </p>
 
-        <a href="/contact" class="ga-btn ga-btn-gold">
+        <a href="https://wa.me/918169351350?text=Hi%20DecorMoments%2C%20I%20would%20like%20to%20enquire%20about%20your%20decoration%20services."
+            class="ga-btn ga-btn-gold">
             Start Planning
             <span>→</span>
         </a>
@@ -280,7 +867,6 @@
     </div>
 
 </section>
-
 
 
 
