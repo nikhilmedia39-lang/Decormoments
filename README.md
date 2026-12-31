@@ -8,7 +8,7 @@
 
 ---
 
-## 📊 Project Overview
+## 📊 Project Overview 2.0
 
 DecorMoments+ is an end-to-end gift e-commerce platform that bridges the gap between gift seekers and custom gift creators. The application serves multiple user flows:
 
